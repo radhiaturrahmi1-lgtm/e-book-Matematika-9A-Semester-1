@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATEMATIKA ANDA — Radhiatur Rahmi | Pola Bilangan & Bangun Ruang Kelas 9</title>
+<meta name="description" content="Buku MATEMATIKA ANDA oleh Radhiatur Rahmi: panduan 5 bab, 16 pertemuan Pola Bilangan dan Bangun Ruang untuk siswa kelas 9, lengkap dengan UTS dan UAS.">
+<style>
+  :root{
+    --primary:#1e3a8a; --primary-2:#2563eb; --accent:#f59e0b;
+    --dark:#0f172a; --light:#f8fafc; --muted:#64748b; --ok:#10b981;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+  html{scroll-behavior:smooth}
+  body{color:var(--dark);background:var(--light);line-height:1.65}
+  a{text-decoration:none;color:inherit}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  /* NAVBAR */
+  nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.95);backdrop-filter:blur(8px);color:#fff}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1100px;margin:auto;flex-wrap:wrap;gap:10px}
+  .brand{font-weight:800;letter-spacing:.5px}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem}
+  .nav-links a:hover{color:var(--accent)}
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 60%,#7c3aed 100%);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}
+  .hero::after{content:"∑ π √ ∞ ∆ ²";position:absolute;right:-20px;bottom:-30px;font-size:160px;opacity:.08;font-weight:800}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .hero h1{font-size:2.6rem;line-height:1.2;margin-bottom:14px}
+  .hero .subtitle{color:var(--accent);font-weight:700;font-size:1.15rem;margin-bottom:16px}
+  .hero p.lead{opacity:.92;margin-bottom:22px}
+  .btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:700;margin:5px 8px 5px 0;transition:.25s}
+  .btn-primary{background:var(--accent);color:var(--dark)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .btn-outline{border:2px solid #fff;color:#fff}
+  .btn-outline:hover{background:#fff;color:var(--primary)}
+  .btn-green{background:var(--ok);color:#fff}
+  .btn-green:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  /* COVER BOOK */
+  .cover-wrap{display:flex;justify-content:center}
+  .book-cover{width:280px;max-width:90%;border-radius:12px;box-shadow:0 25px 60px rgba(0,0,0,.45);border:6px solid #fff;background:#fff;object-fit:cover;aspect-ratio:3/4}
+  /* SECTIONS */
+  section{padding:70px 0}
+  .section-tag{text-align:center;color:var(--primary-2);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.85rem}
+  h2.section-title{text-align:center;font-size:2rem;margin:6px 0 40px;color:var(--dark)}
+  .about-text p{margin-bottom:16px;max-width:820px;margin-left:auto;margin-right:auto;text-align:justify}
+  /* FEATURES */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:40px}
+  .feature{background:#fff;border-radius:14px;padding:26px;box-shadow:0 6px 22px rgba(15,23,42,.07);border-top:4px solid var(--primary-2)}
+  .feature .ico{font-size:1.9rem}
+  .feature h3{margin:10px 0 8px;color:var(--primary)}
+  .feature p{font-size:.92rem;color:var(--muted)}
+  /* TABLE */
+  .detail-table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 22px rgba(15,23,42,.08);max-width:760px;margin:0 auto}
+  .detail-table th,.detail-table td{padding:13px 18px;border-bottom:1px solid #e2e8f0;text-align:left;font-size:.95rem}
+  .detail-table th{background:var(--primary);color:#fff;width:34%}
+  /* AUTHOR */
+  .author-grid{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center}
+  .author-photo{width:260px;height:300px;object-fit:cover;border-radius:14px;box-shadow:0 15px 40px rgba(15,23,42,.2);border:5px solid #fff;background:#e2e8f0}
+  .author-info h3{font-size:1.6rem;color:var(--primary)}
+  .author-info .role{color:var(--accent);font-weight:700;margin-bottom:14px}
+  .author-info p{text-align:justify;margin-bottom:12px}
+  .author-meta{margin-top:14px;font-size:.9rem;color:var(--muted)}
+  .author-meta a{color:var(--primary-2);font-weight:600}
+  /* TOC */
+  .toc-note{text-align:center;color:var(--muted);margin-bottom:30px}
+  .chapter-block{background:#fff;border-radius:14px;box-shadow:0 6px 22px rgba(15,23,42,.07);margin-bottom:22px;overflow:hidden}
+  .chapter-head{background:linear-gradient(90deg,var(--primary),var(--primary-2));color:#fff;padding:14px 22px;font-weight:700}
+  .chapter-head small{display:block;font-weight:400;opacity:.85;font-size:.8rem}
+  .meeting-list{list-style:none}
+  .meeting-list li a{display:flex;align-items:center;gap:14px;padding:13px 22px;border-bottom:1px solid #eef2f7;transition:.2s}
+  .meeting-list li:last-child a{border-bottom:none}
+  .meeting-list li a:hover{background:#eff6ff;padding-left:28px}
+  .mt-badge{flex:0 0 auto;background:var(--accent);color:var(--dark);font-weight:800;font-size:.75rem;border-radius:999px;padding:4px 12px}
+  .mt-badge.exam{background:#dc2626;color:#fff}
+  .mt-title{font-weight:600}
+  .mt-desc{font-size:.83rem;color:var(--muted);font-weight:400}
+  .arrow{margin-left:auto;color:var(--primary-2)}
+  /* HIGHLIGHTS */
+  .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .hl{background:#fff;border-radius:14px;padding:26px;box-shadow:0 6px 22px rgba(15,23,42,.07);border-left:4px solid var(--accent)}
+  .hl h3{color:var(--primary);margin:8px 0}
+  .hl p{font-size:.92rem;color:var(--muted)}
+  /* TESTIMONI */
+  .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .testi{background:#fff;border-radius:14px;padding:28px;box-shadow:0 6px 22px rgba(15,23,42,.07);position:relative}
+  .testi::before{content:"“";font-size:3rem;color:var(--accent);position:absolute;top:6px;left:16px;opacity:.5}
+  .testi p{font-style:italic;margin-bottom:14px;padding-top:14px}
+  .testi .who{font-weight:700;color:var(--primary)}
+  .testi .who small{display:block;font-weight:400;color:var(--muted)}
+  /* CTA */
+  .cta{background:linear-gradient(135deg,var(--primary),#7c3aed);color:#fff;text-align:center;border-radius:0}
+  .cta h2{font-size:2rem;margin-bottom:14px}
+  .cta p{max-width:640px;margin:0 auto 26px;opacity:.92}
+  .cta .note{font-size:.85rem;opacity:.8;margin-top:14px}
+  /* FOOTER */
+  footer{background:var(--dark);color:#cbd5e1;text-align:center;padding:34px 20px;font-size:.9rem}
+  footer .quote{font-style:italic;color:var(--accent);margin-top:12px}
+  footer a{color:#93c5fd}
+  @media(max-width:820px){
+    .hero-grid,.author-grid{grid-template-columns:1fr;text-align:center}
+    .cover-wrap{order:-1}
+    .hero h1{font-size:2rem}
+    .author-photo{margin:0 auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================================================================
+     SCRIPT GANTI GAMBAR MUDAH (COVER BUKU & FOTO PENULIS)
+     ------------------------------------------------------------------
+     Cara mengganti: cukup letakkan / timpa file berikut di folder yang
+     sama dengan file HTML ini — TANPA mengubah kode HTML sama sekali:
+       1. cover-buku.png     → sampul buku
+       2. photo-penulis.jpg  → foto penulis
+     Jika file belum ada, akan tampil placeholder otomatis.
+=================================================================== -->
+<script>
+  const GAMBAR = {
+    cover:   "cover-buku.png",
+    penulis: "photo-penulis.jpg"
+  };
+
+  // Placeholder SVG jika file gambar belum tersedia
+  function placeholder(w, h, teks){
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>
+      <rect width='100%' height='100%' fill='%231e3a8a'/>
+      <text x='50%' y='50%' fill='%23ffffff' font-size='18' font-family='sans-serif'
+            text-anchor='middle'>${teks}</text></svg>`;
+    return "data:image/svg+xml;utf8," + svg.replace(/#/g,'%23').replace(/\n/g,'');
+  }
+
+  window.addEventListener("load", () => {
+    document.querySelectorAll("img[data-gambar='cover']").forEach(img => {
+      img.onerror = () => { img.onerror = null; img.src = placeholder(600,800,"Ganti: cover-buku.png"); };
+      img.src = GAMBAR.cover;
+    });
+    document.querySelectorAll("img[data-gambar='penulis']").forEach(img => {
+      img.onerror = () => { img.onerror = null; img.src = placeholder(520,600,"Ganti: photo-penulis.jpg"); };
+      img.src = GAMBAR.penulis;
+    });
+  });
+</script>
+
+<!-- ================= NAVBAR ================= -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand">📘 MATEMATIKA <span>ANDA</span></div>
+    <div class="nav-links">
+      <a href="#about">Tentang Buku</a>
+      <a href="#author">Penulis</a>
+      <a href="#toc">Daftar Isi</a>
+      <a href="#testi">Testimoni</a>
+      <a href="#respon">Respon Pembaca</a>
+      <a href="#cta">Pesan Sekarang</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>MATEMATIKA ANDA</h1>
+      <div class="subtitle">Pola Bilangan &amp; Bangun Ruang — Kelas 9 SMP/MTs</div>
+      <p class="lead">Dari Rumus ke Makna — Memadukan penemuan pola, pembuktian intuitif, dan pemecahan masalah kontekstual dalam satu buku komprehensif: <strong>5 Bab, 16 Pertemuan</strong>, lengkap dengan UTS dan UAS.</p>
+      <p style="margin-bottom:20px">Oleh: <strong>Radhiatur Rahmi</strong></p>
+      <a class="btn btn-primary" href="#cta">📖 Pesan Buku Sekarang</a>
+      <a class="btn btn-outline" href="#toc">📑 Baca Daftar Isi</a>
+    </div>
+    <div class="cover-wrap">
+      <img class="book-cover" data-gambar="cover" alt="Cover Buku MATEMATIKA ANDA">
+    </div>
+  </div>
+</header>
+
+<!-- ================= TENTANG BUKU ================= -->
+<section id="about">
+  <div class="container">
+    <div class="section-tag">Tentang Buku</div>
+    <h2 class="section-title">Mengapa Buku Ini Penting?</h2>
+    <div class="about-text">
+      <p>Buku <em>MATEMATIKA ANDA</em> hadir sebagai jawaban atas kebutuhan siswa kelas 9 terhadap materi <strong>Pola Bilangan</strong> dan <strong>Bangun Ruang Sisi Datar &amp; Sisi Lengkung</strong> yang disajikan secara runtut, konkret, dan bermakna. Disusun mengikuti alur 16 pertemuan efektif, buku ini memandu pembaca memahami filosofi di balik setiap konsep — mulai dari mengenali keteraturan bilangan, merumuskan pola, hingga menghitung luas dan volume bangun ruang dalam masalah kehidupan nyata.</p>
+      <p>Ditulis oleh <strong>Radhiatur Rahmi</strong>, praktisi pendidikan yang berbasis di <strong>Buat Lembaga Anda</strong>, buku ini memadukan pendekatan <em>"dari konkret ke abstrak"</em> dengan latihan yang terukur dan mudah diikuti, baik oleh siswa yang belajar mandiri, guru yang membutuhkan referensi mengajar, maupun orang tua yang mendampingi belajar di rumah.</p>
+      <p>Buku ini menjadi referensi esensial bagi siapa saja yang ingin menaklukkan materi pola bilangan dan bangun ruang kelas 9, mempersiapkan UTS dan UAS dengan percaya diri, serta menumbuhkan kecintaan sejati terhadap matematika.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature"><div class="ico">🔢</div><h3>Penemuan Pola Bertahap</h3><p>Setiap konsep dimulai dari contoh nyata, dilanjutkan pengamatan, hingga siswa menemukan sendiri rumusnya secara induktif.</p></div>
+      <div class="feature"><div class="ico">📐</div><h3>Visual Bangun Ruang</h3><p>Ilustrasi jaring-jaring, sisi, rusuk, dan titik sudut yang membantu imajinasi ruang siswa kelas 9.</p></div>
+      <div class="feature"><div class="ico">🌍</div><h3>Masalah Kontekstual</h3><p>Soal berbasis kehidupan sehari-hari: susunan kursi, pola pertumbuhan, kaleng, tumpeng, hingga bola dunia.</p></div>
+      <div class="feature"><div class="ico">📝</div><h3>Siap Ujian</h3><p>Panduan UTS (Pertemuan 8) dan UAS (Pertemuan 16) lengkap dengan kisi-kisi dan latihan komprehensif.</p></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:60px">Detail Buku</h2>
+    <table class="detail-table">
+      <tr><th>Judul</th><td>MATEMATIKA ANDA: Pola Bilangan &amp; Bangun Ruang untuk Kelas 9</td></tr>
+      <tr><th>Penulis</th><td>Radhiatur Rahmi</td></tr>
+      <tr><th>Homebase</th><td>Buat Lembaga Anda</td></tr>
+      <tr><th>Email</th><td><a href="mailto:radhiaturrahmi1@gmail.com">radhiaturrahmi1@gmail.com</a></td></tr>
+      <tr><th>Penerbit</th><td>Buat Lembaga Anda</td></tr>
+      <tr><th>Tahun Terbit</th><td>2026</td></tr>
+      <tr><th>Tebal</th><td>xiv + 240 halaman</td></tr>
+      <tr><th>Format</th><td>Cetak &amp; Digital (E-Book)</td></tr>
+      <tr><th>Struktur</th><td>5 Bab Komprehensif — 16 Pertemuan (termasuk UTS &amp; UAS)</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= PENULIS ================= -->
+<section id="author" style="background:#eef2ff">
+  <div class="container">
+    <div class="section-tag">Tentang Penulis</div>
+    <h2 class="section-title">Radhiatur Rahmi</h2>
+    <div class="author-grid">
+      <div style="text-align:center">
+        <img class="author-photo" data-gambar="penulis" alt="Foto Penulis Radhiatur Rahmi">
+      </div>
+      <div class="author-info">
+        <div class="role">Pendidik Matematika &amp; Penulis Buku Ajar</div>
+        <p>Berbasis di <strong>Buat Lembaga Anda</strong>, Radhiatur Rahmi mendedikasikan hidupnya untuk meneliti, mempraktikkan, dan mengajarkan cara belajar matematika yang menyenangkan dan bermakna. Dengan pendekatan yang menekankan penemuan pola dan penalaran, beliau berhasil merumuskan materi pola bilangan serta bangun ruang kelas 9 ke dalam format yang terstruktur dan mudah dipelajari oleh siswa modern.</p>
+        <p>Selain menulis, beliau aktif mengadakan workshop pembelajaran, pendampingan guru, dan pengembangan asesmen berbasis masalah kontekstual. Buku <em>MATEMATIKA ANDA</em> adalah kristalisasi dari pengalaman panjang di kelas dan di lapangan.</p>
+        <div class="author-meta">
+          📧 <a href="mailto:radhiaturrahmi1@gmail.com">radhiaturrahmi1@gmail.com</a><br>
+          🏛️ Institusi: Buat Lembaga Anda
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAFTAR ISI ================= -->
+<section id="toc">
+  <div class="container">
+    <div class="section-tag">Daftar Isi</div>
+    <h2 class="section-title">5 Bab • 16 Pertemuan</h2>
+    <p class="toc-note">Terdiri dari 16 pertemuan dalam 5 bab — klik untuk membuka tiap pertemuan di tab baru.</p>
+
+    <!-- BAB 1 -->
+    <div class="chapter-block">
+      <div class="chapter-head">BAB 1 — Pola Bilangan: Konsep Dasar <small>Pertemuan 1–2</small></div>
+      <ul class="meeting-list">
+        <li><a href="1.html" target="_blank"><span class="mt-badge">Pertemuan 1</span><span><span class="mt-title">Pengertian dan Konsep Pola Bilangan</span><br><span class="mt-desc">Barisan bilangan, suku, dan contoh keteraturan di sekitar kita.</span></span><span class="arrow">➜</span></a></li>
+        <li><a href="2.html" target="_blank"><span class="mt-badge">Pertemuan 2</span><span><span class="mt-title">Pola Bilangan Ganjil dan Genap</span><br><span class="mt-desc">Barisan 1,3,5,7,… dan 2,4,6,8,… serta rumus suku ke-n.</span></span><span class="arrow">➜</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BAB 2 -->
+    <div class="chapter-block">
+      <div class="chapter-head">BAB 2 — Pola Bilangan Istimewa <small>Pertemuan 3–4</small></div>
+      <ul class="meeting-list">
+        <li><a href="3.html" target="_blank"><span class="mt-badge">Pertemuan 3</span><span><span class="mt-title">Pola Bilangan Persegi dan Persegi Panjang</span><br><span class="mt-desc">Bilangan kuadrat 1,4,9,16,… dan pola 2,6,12,20,…</span></span><span class="arrow">➜</span></a></li>
+        <li><a href="4.html" target="_blank"><span class="mt-badge">Pertemuan 4</span><span><span class="mt-title">Pola Bilangan Segitiga dan Fibonacci</span><br><span class="mt-desc">1,3,6,10,… serta keajaiban 1,1,2,3,5,8,… di alam.</span></span><span class="arrow">➜</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BAB 3 -->
+    <div class="chapter-block">
+      <div class="chapter-head">BAB 3 — Aturan, Rumus, dan Penerapan <small>Pertemuan 5–7</small></div>
+      <ul class="meeting-list">
+        <li><a href="5.html" target="_blank"><span class="mt-badge">Pertemuan 5</span><span><span class="mt-title">Menentukan Aturan atau Rumus Pola Bilangan</span><br><span class="mt-desc">Menggunakan selisih konstan dan bentuk umum U<sub>n</sub>.</span></span><span class="arrow">➜</span></a></li>
+        <li><a href="6.html" target="_blank"><span class="mt-badge">Pertemuan 6</span><span><span class="mt-title">Menyelesaikan Masalah Kontekstual Pola Bilangan</span><br><span class="mt-desc">Memahami konsep, menemukan pola, menentukan rumus, dan menyelesaikan soal cerita.</span></span><span class="arrow">➜</span></a></li>
+        <li><a href="7.html" target="_blank"><span class="mt-badge">Pertemuan 7</span><span><span class="mt-title">Pengayaan: Aplikasi Pola Bilangan dalam Kehidupan</span><br><span class="mt-desc">Pola pada susunan kursi, pertumbuhan, dan pengenalan barisan-deret sederhana.</span></span><span class="arrow">➜</span></a></li>
+      </ul>
+    </div>
+
+    <!-- UTS -->
+    <div class="chapter-block">
+      <div class="chapter-head" style="background:linear-gradient(90deg,#b91c1c,#dc2626)">ASESMEN TENGAH SEMESTER <small>Pertemuan 8</small></div>
+      <ul class="meeting-list">
+        <li><a href="8.html" target="_blank"><span class="mt-badge exam">Pertemuan 8</span><span><span class="mt-title">Ujian Tengah Semester (UTS)</span><br><span class="mt-desc">Kisi-kisi, rangkuman Bab 1–3, dan latihan soal UTS pola bilangan.</span></span><span class="arrow">➜</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BAB 4 -->
+    <div class="chapter-block">
+      <div class="chapter-head">BAB 4 — Bangun Ruang Sisi Datar <small>Pertemuan 9–12</small></div>
+      <ul class="meeting-list">
+        <li><a href="9.html" target="_blank"><span class="mt-badge">Pertemuan 9</span><span><span class="mt-title">Pengenalan Bangun Ruang</span><br><span class="mt-desc">Sisi, rusuk, titik sudut, dan jaring-jaring bangun ruang.</span></span><span class="arrow">➜</span></a></li>
+        <li><a href="10.html" target="_blank"><span class="mt-badge">Pertemuan 10</span><span><span class="mt-title">Kubus dan Balok</span><br><span class="mt-desc">Sifat, jaring-jaring, luas permukaan, dan volume.</span></span><span class="arrow">➜</span></a></li>
+        <li><a href="11.html" target="_blank"><span class="mt-badge">Pertemuan 11</span><span><span class="mt-title">Prisma</span><br><span class="mt-desc">Prisma segitiga dan segi-n, luas permukaan, serta volume.</span></span><span class="arrow">➜</span></a></li>
+        <li><a href="12.html" target="_blank"><span class="mt-badge">Pertemuan 12</span><span><span class="mt-title">Limas</span><br><span class="mt-desc">Limas tegak, luas permukaan, volume, dan masalah kontekstual.</span></span><span class="arrow">➜</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BAB 5 -->
+    <div class="chapter-block">
+      <div class="chapter-head">BAB 5 — Bangun Ruang Sisi Lengkung <small>Pertemuan 13–15</small></div>
+      <ul class="meeting-list">
+        <li><a href="13.html" target="_blank"><span class="mt-badge">Pertemuan 13</span><span><span class="mt-title">Tabung</span><br><span class="mt-desc">Unsur tabung, luas selimut, dan volume pada benda sehari-hari.</span></span><span class="arrow">➜</span></a></li>
+        <li><a href="14.html" target="_blank"><span class="mt-badge">Pertemuan 14</span><span><span class="mt-title">Kerucut</span><br><span class="mt-desc">Unsur kerucut, luas selimut, dan volume.</span></span><span class="arrow">➜</span></a></li>
+        <li><a href="15.html" target="_blank"><span class="mt-badge">Pertemuan 15</span><span><span class="mt-title">Bola</span><br><span class="mt-desc">Luas permukaan, volume, dan hubungan bola dengan tabung.</span></span><span class="arrow">➜</span></a></li>
+      </ul>
+    </div>
+
+    <!-- UAS -->
+    <div class="chapter-block">
+      <div class="chapter-head" style="background:linear-gradient(90deg,#b91c1c,#dc2626)">ASESMEN AKHIR SEMESTER <small>Pertemuan 16</small></div>
+      <ul class="meeting-list">
+        <li><a href="16.html" target="_blank"><span class="mt-badge exam">Pertemuan 16</span><span><span class="mt-title">Ujian Akhir Semester (UAS)</span><br><span class="mt-desc">Kisi-kisi, rangkuman Bab 1–5, dan latihan komprehensif UAS.</span></span><span class="arrow">➜</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOROTAN MATERI ================= -->
+<section style="background:#f1f5f9">
+  <div class="container">
+    <div class="section-tag">Sorotan &amp; Inspirasi Belajar</div>
+    <h2 class="section-title">Sekilas Isi Buku</h2>
+    <div class="highlights">
+      <div class="hl"><div class="ico">🌻</div><h3>Fibonacci di Sekitar Kita</h3><p>Menemukan pola 1,1,2,3,5,8,… pada susunan biji bunga matahari dan cangkang keong.</p></div>
+      <div class="hl"><div class="ico">📦</div><h3>Matematika Benda Sehari-hari</h3><p>Menghitung volume kaleng, tenda prisma, dan atap kerucut dengan rumus yang bermakna.</p></div>
+      <div class="hl"><div class="ico">🏆</div><h3>Strategi Menaklukkan UTS &amp; UAS</h3><p>Tips mengelola waktu, kisi-kisi lengkap, dan latihan bertingkat di Pertemuan 8 dan 16.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONI ================= -->
+<section id="testi">
+  <div class="container">
+    <div class="section-tag">Testimoni</div>
+    <h2 class="section-title">Apa Kata Mereka?</h2>
+    <div class="testi-grid">
+      <div class="testi"><p>Buku yang sangat runtut! Penjelasan cara menemukan rumus pola bilangan step-by-step membuat siswa saya yang tadinya takut matematika jadi berani mencoba. UTS kali ini nilainya naik drastis.</p><div class="who">Siti Nurhaliza<small>Guru Matematika SMP, Jakarta</small></div></div>
+      <div class="testi"><p>Bab prisma, limas, dan bangun sisi lengkung adalah harta karun. Jarang ada buku yang membahas jaring-jaring dan volume dengan visual sebersih dan semudah ini. Sangat direkomendasikan!</p><div class="who">Andi Pratama, S.Pd.<small>Pengajar &amp; Trainer Olimpiade Matematika</small></div></div>
+      <div class="testi"><p>Selain rumus, saya menghargai bagian masalah kontekstualnya — anak saya jadi paham bahwa pola bilangan dan bangun ruang ada di mana-mana. Bukan sekadar buku latihan, tapi buku yang menumbuhkan rasa ingin tahu.</p><div class="who">Dewi Lestari<small>Orang Tua Siswa Kelas 9, Bandung</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section id="cta" class="cta">
+  <div class="container">
+    <h2>📚 Dapatkan Buku Ini Sekarang!</h2>
+    <p>Pesan buku <strong>"MATEMATIKA ANDA"</strong> dan mulai perjalanan Anda menguasai Pola Bilangan &amp; Bangun Ruang kelas 9 langsung dari ahlinya.</p>
+    <a class="btn btn-primary" href="mailto:radhiaturrahmi1@gmail.com?subject=Pemesanan%20Buku%20MATEMATIKA%20ANDA">🛒 Pesan via Email / WhatsApp</a>
+    <a class="btn btn-green" href="respon-pembaca.html" target="_blank">✍️ Kirim Respon Pembaca</a>
+    <p class="note">Tersedia dalam versi cetak dan digital. Gratis ongkir untuk wilayah Buat Lembaga Anda dan sekitarnya.</p>
+  </div>
+</section>
+
+<!-- ==================================================================
+     CATATAN UNTUK FILE respon-pembaca.html (belum dibuat sekarang):
+     Buat form dengan action ke formSubmit.co agar setiap respon masuk
+     sebagai email baru yang terformat rapi, contoh kerangka:
+
+     <form action="https://formsubmit.co/radhiaturrahmi1@gmail.com" method="POST">
+       <input type="hidden" name="_subject" value="Respon Pembaca Baru — Buku MATEMATIKA ANDA">
+       <input type="hidden" name="_template" value="table">   <!-- format email rapi -->
+       <input type="hidden" name="_captcha" value="false">
+       <input type="text" name="Nama" required>
+       <input type="email" name="Email" required>
+       <textarea name="Respon" required></textarea>
+       <button type="submit">Kirim Respon</button>
+     </form>
+=================================================================== -->
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    © 2026 Radhiatur Rahmi — Buat Lembaga Anda<br>
+    📧 <a href="mailto:radhiaturrahmi1@gmail.com">radhiaturrahmi1@gmail.com</a> |
+    <a href="#about">Kebijakan Privasi</a> |
+    <a href="#cta">Kontak</a> |
+    <a href="respon-pembaca.html" target="_blank">Respon Pembaca</a>
+    <div class="quote">"Matematika adalah seni menemukan keteraturan — pola yang tak pernah habis dipelajari zaman."</div>
+  </div>
+</footer>
+
+</body>
+</html>

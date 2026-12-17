@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 2: Pola Bilangan Ganjil dan Genap — MATEMATIKA ANDA</title>
+<style>
+  :root{--primary:#1e3a8a;--primary2:#2563eb;--accent:#f59e0b;--dark:#0f172a;--light:#f8fafc;--muted:#64748b;--ok:#10b981;--danger:#dc2626}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+  html{scroll-behavior:smooth}
+  body{background:var(--light);color:var(--dark);line-height:1.7}
+  a{color:var(--primary2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+  nav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.96);color:#fff;backdrop-filter:blur(6px)}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 20px;max-width:960px;margin:auto}
+  .brand{font-weight:800}.brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:16px;font-size:.9rem;flex-wrap:wrap}
+  .nav-links a{color:#e2e8f0}.nav-links a:hover{color:var(--accent);text-decoration:none}
+  .hero{background:linear-gradient(135deg,var(--primary),var(--primary2) 60%,#7c3aed);color:#fff;padding:56px 0;text-align:center}
+  .hero .chip{display:inline-block;background:var(--accent);color:var(--dark);font-weight:800;border-radius:999px;padding:6px 18px;margin-bottom:14px}
+  .hero h1{font-size:2.1rem;margin-bottom:10px}
+  .hero p{max-width:680px;margin:0 auto;opacity:.92}
+  .hero-btns{margin-top:22px}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:700;margin:4px;transition:.2s;border:none;cursor:pointer;font-size:.95rem}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.2)}
+  .btn-light{background:#fff;color:var(--primary)}
+  .btn-amber{background:var(--accent);color:var(--dark)}
+  .btn-green{background:var(--ok);color:#fff}
+  .btn-blue{background:var(--primary2);color:#fff}
+  .btn-red{background:var(--danger);color:#fff}
+  .btn-gray{background:#475569;color:#fff}
+  section{padding:44px 0}
+  h2.sec{color:var(--primary);font-size:1.5rem;border-left:6px solid var(--accent);padding-left:14px;margin-bottom:18px}
+  h3.sub{color:var(--primary2);margin:24px 0 10px;font-size:1.15rem}
+  p{margin-bottom:14px;text-align:justify}
+  ul,ol{margin:0 0 16px 26px}
+  li{margin-bottom:6px}
+  .box{border-radius:12px;padding:20px 24px;margin:22px 0;box-shadow:0 4px 16px rgba(15,23,42,.07)}
+  .box-key{background:#eff6ff;border-left:6px solid var(--primary2)}
+  .box-case{background:#fff7ed;border-left:6px solid var(--accent)}
+  .box-tip{background:#ecfdf5;border-left:6px solid var(--ok)}
+  .box-warn{background:#fef2f2;border-left:6px solid var(--danger)}
+  .box-dalil{background:linear-gradient(135deg,#064e3b,#047857);color:#fff;border-left:6px solid var(--accent)}
+  .box-dalil .ar{font-size:1.35rem;text-align:right;direction:rtl;font-family:'Traditional Arabic','Amiri',serif;line-height:2;margin:10px 0}
+  .box h4{margin-bottom:8px}
+  .box .label{font-weight:800;display:block;margin-bottom:6px}
+  .video{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:26px;text-align:center;margin:24px 0}
+  .video .play{font-size:2.4rem}
+  .video small{color:#94a3b8}
+  table{width:100%;border-collapse:collapse;background:#fff;margin:18px 0;font-size:.92rem;box-shadow:0 4px 14px rgba(15,23,42,.06);border-radius:10px;overflow:hidden}
+  th{background:var(--primary);color:#fff;padding:11px 14px;text-align:left}
+  td{padding:10px 14px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+  tr:nth-child(even) td{background:#f8fafc}
+  .exam{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(15,23,42,.1);padding:30px;margin:30px 0}
+  .exam h2{color:var(--primary);text-align:center;font-size:1.4rem}
+  .exam .meta{text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:20px}
+  fieldset{border:2px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:22px}
+  legend{font-weight:800;color:var(--primary);padding:0 10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label.f{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+  input[type=text],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary2);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .q{margin-bottom:16px;padding:12px 14px;background:#f8fafc;border-radius:10px}
+  .q .qt{font-weight:700;margin-bottom:8px}
+  .opt{display:block;padding:7px 10px;border:1.5px solid #e2e8f0;border-radius:8px;margin:5px 0;cursor:pointer;font-size:.93rem;background:#fff}
+  .opt:hover{border-color:var(--primary2)}
+  .opt input{margin-right:8px}
+  textarea{min-height:90px;resize:vertical}
+  .result{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-radius:14px;padding:22px;text-align:center;margin:20px 0}
+  .result .big{font-size:2.6rem;font-weight:900}
+  .result .grade{display:inline-block;background:var(--accent);color:var(--dark);font-weight:800;border-radius:999px;padding:4px 18px;margin-top:6px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  footer{background:var(--dark);color:#cbd5e1;text-align:center;padding:26px;font-size:.9rem;margin-top:40px}
+  .topnav{text-align:center;margin:26px 0}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr}.hero h1{font-size:1.5rem}}
+  @media print{nav,.hero-btns,.btns,.video,.topnav{display:none!important}body{background:#fff}.exam{box-shadow:none;border:1px solid #ccc}.box{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body id="top">
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">📘 MATEMATIKA <span>ANDA</span></div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang</a>
+      <a href="index.html#toc">Daftar Isi</a>
+      <a href="index.html#author">Penulis</a>
+      <a href="index.html#cta">Pesan Buku</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="chip">PERTEMUAN 2 • BAB 1</span>
+    <h1>Pola Bilangan Ganjil dan Genap</h1>
+    <p>Menguasai dua pola bilangan paling fundamental — ganjil dan genap — mulai dari definisi, rumus suku ke-n, jumlah n suku pertama, sifat operasi paritas, hingga penerapannya dalam kehidupan sehari-hari dan nilai spiritual.</p>
+    <div class="hero-btns">
+      <a class="btn btn-light" href="1.html">← Pertemuan 1</a>
+      <a class="btn btn-amber" href="#sub1">Mulai Membaca</a>
+      <a class="btn btn-light" href="3.html">Pertemuan 3 →</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2 class="sec">Pendahuluan</h2>
+    <p>Pada Pertemuan 1, siswa telah memahami bahwa pola bilangan adalah susunan bilangan dengan aturan tertentu. Pertemuan 2 ini memperdalam dengan dua pola paling dasar yang menjadi fondasi seluruh aritmetika: <strong>pola bilangan ganjil</strong> (1, 3, 5, 7, …) dan <strong>pola bilangan genap</strong> (2, 4, 6, 8, …). Keduanya bukan sekadar "bilangan yang tidak habis dibagi 2" atau "habis dibagi 2" — keduanya menyimpan rahasia matematis yang menakjubkan, mulai dari hubungan ganjil dengan bilangan kuadrat hingga peran genap dalam sistem biner komputer.</p>
+    <p>Secara historis, Pythagoras (abad ke-6 SM) sudah membedakan bilangan ganjil sebagai "bilangan maskulin" (terbatas, sempurna) dan genap sebagai "bilangan feminin" (tak terbatas). Meskipun klasifikasi gender ini sudah tidak relevan, pengamatan Pythagoras bahwa <em>jumlah bilangan ganjil berurutan selalu menghasilkan bilangan kuadrat</em> tetap menjadi salah satu teorema paling elegan dalam matematika dasar.</p>
+    <p>Dalam perspektif Islam, bilangan ganjil memiliki kedudukan istimewa. Allah bersumpah dengan "bilangan ganjil" (Asy-Syaf') dalam Al-Qur'an, dan Rasulullah ﷺ menganjurkan shalat witir (ganjil) sebagai penutup shalat malam. Memahami ganjil-genap karena itu bukan hanya latihan logika, tetapi juga membuka jendela <em>tadabbur</em> terhadap rahasia ciptaan Allah.</p>
+
+    <div class="video">
+      <div class="play">🎬</div>
+      <strong>Video: Keajaiban Bilangan Ganjil dan Genap</strong>
+      <p style="text-align:center;margin:6px 0 0">Animasi visual membuktikan bahwa 1+3+5+…+(2n−1) = n² menggunakan susunan titik berbentuk persegi.</p>
+      <small>Sumber: YouTube / Kanal Pendidikan — [tanam iframe video Anda di sini]</small>
+    </div>
+
+    <div class="box box-key">
+      <h4>🔑 Konsep Kunci</h4>
+      <ul>
+        <li><strong>Bilangan Genap:</strong> bilangan bulat yang habis dibagi 2, berbentuk 2k (k ∈ ℤ). Contoh: …, −4, −2, 0, 2, 4, 6, …</li>
+        <li><strong>Bilangan Ganjil:</strong> bilangan bulat yang tidak habis dibagi 2, berbentuk 2k+1 atau 2k−1. Contoh: …, −3, −1, 1, 3, 5, 7, …</li>
+        <li><strong>Paritas:</strong> sifat "keganjilan" atau "kegenapan" suatu bilangan.</li>
+        <li><strong>Pola Ganjil:</strong> 1, 3, 5, 7, … dengan rumus Uₙ = 2n − 1.</li>
+        <li><strong>Pola Genap:</strong> 2, 4, 6, 8, … dengan rumus Uₙ = 2n.</li>
+        <li><strong>Jumlah n Suku Pertama Ganjil:</strong> Sₙ = n² (teorema Pythagoras).</li>
+        <li><strong>Jumlah n Suku Pertama Genap:</strong> Sₙ = n(n + 1).</li>
+      </ul>
+    </div>
+
+    <div class="box box-dalil">
+      <span class="label">🕌 Dalil &amp; Nilai Spiritual</span>
+      <div class="ar">وَالْفَجْرِ ۝ وَلَيَالٍ عَشْرٍ ۝ وَالشَّفْعِ وَالْوَتْرِ</div>
+      <p style="color:#d1fae5">"Demi fajar, dan malam yang sepuluh, dan <strong>yang genap dan yang ganjil</strong>…" — <strong>QS. Al-Fajr [89]: 1–3</strong></p>
+      <p style="color:#d1fae5">Ibnu Katsir menafsirkan <em>Asy-Syaf'</em> sebagai bilangan genap dan <em>Al-Watr</em> sebagai bilangan ganjil. Allah bersumpah dengan keduanya, menunjukkan bahwa <strong>ganjil dan genap adalah pasangan kosmis yang menyeimbangkan alam semesta</strong>.</p>
+      <p style="color:#d1fae5">Rasulullah ﷺ bersabda: <em>"Sesungguhnya Allah itu Witir (ganjil/Esa) dan mencintai bilangan witir."</em> (HR. Bukhari no. 6410, Muslim no. 2677). Hadits ini menjadi dasar dianjurkannya shalat witir 1, 3, 5, 7, atau 11 rakaat — bilangan ganjil sebagai simbol keesaan Allah.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sub1" style="background:#fff">
+  <div class="container">
+    <h2 class="sec">2.1 Pengertian Bilangan Ganjil dan Genap</h2>
+    <p>Secara formal, sebuah bilangan bulat <em>n</em> disebut <strong>genap</strong> jika terdapat bilangan bulat <em>k</em> sehingga <em>n = 2k</em>. Bilangan bulat <em>n</em> disebut <strong>ganjil</strong> jika terdapat bilangan bulat <em>k</em> sehingga <em>n = 2k + 1</em> (atau ekuivalen, <em>n = 2k − 1</em>).</p>
+    <p>Perhatikan bahwa <strong>0 adalah bilangan genap</strong> (karena 0 = 2 × 0). Ini sering menjadi miskonsepsi siswa. Begitu pula bilangan negatif: −4 genap (−4 = 2 × (−2)), −3 ganjil (−3 = 2 × (−2) + 1).</p>
+
+    <h3 class="sub">Tabel 2.1 — Definisi Formal dan Contoh</h3>
+    <table>
+      <tr><th>Aspek</th><th>Bilangan Genap</th><th>Bilangan Ganjil</th></tr>
+      <tr><td>Definisi</td><td>Habis dibagi 2 (sisa bagi = 0)</td><td>Tidak habis dibagi 2 (sisa bagi = 1)</td></tr>
+      <tr><td>Bentuk Umum</td><td>n = 2k, k ∈ ℤ</td><td>n = 2k + 1 atau 2k − 1, k ∈ ℤ</td></tr>
+      <tr><td>Contoh Positif</td><td>2, 4, 6, 8, 10, …</td><td>1, 3, 5, 7, 9, …</td></tr>
+      <tr><td>Contoh Negatif</td><td>−2, −4, −6, …</td><td>−1, −3, −5, …</td></tr>
+      <tr><td>Angka Satuan</td><td>0, 2, 4, 6, 8</td><td>1, 3, 5, 7, 9</td></tr>
+      <tr><td>Simbol Himpunan</td><td>E = {2k | k ∈ ℤ}</td><td>O = {2k+1 | k ∈ ℤ}</td></tr>
+    </table>
+
+    <div class="box box-tip">
+      <span class="label">💡 Tips Praktis</span>
+      <p style="margin:0">Cek angka satuan (digit terakhir) untuk menentukan ganjil-genap bilangan besar. Contoh: 1.234.567 <strong>ganjil</strong> (angka satuan 7); 9.876.540 <strong>genap</strong> (angka satuan 0). Tidak perlu membagi seluruh bilangan dengan 2!</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec">2.2 Pola Bilangan Ganjil</h2>
+    <p>Pola bilangan ganjil positif adalah barisan: <strong>1, 3, 5, 7, 9, 11, …</strong> Setiap suku bertambah 2 dari suku sebelumnya, sehingga beda (b) = 2. Dengan rumus barisan aritmetika Uₙ = a + (n−1)b, diperoleh:</p>
+    <p style="text-align:center;font-size:1.1rem;font-weight:700;color:var(--primary)">Uₙ = 1 + (n − 1) × 2 = <strong>2n − 1</strong></p>
+
+    <h3 class="sub">Teorema Pythagoras: Jumlah n Suku Pertama Ganjil = n²</h3>
+    <p>Ini adalah salah satu hasil paling elegan dalam matematika dasar:</p>
+    <p style="text-align:center;font-size:1.1rem;font-weight:700;color:var(--primary)">1 + 3 + 5 + … + (2n − 1) = n²</p>
+    <p>Bukti visual: susun titik-titik berbentuk "L" (disebut <em>gnomon</em>). Satu titik (1) adalah persegi 1×1. Tambah 3 titik di sekelilingnya → persegi 2×2 (total 4). Tambah 5 titik → persegi 3×3 (total 9). Setiap lapisan ganjil baru "memperbesar" persegi satu satuan.</p>
+
+    <h3 class="sub">Tabel 2.2 — Pola Bilangan Ganjil dan Jumlah Kumulatifnya</h3>
+    <table>
+      <tr><th>n</th><th>Suku ke-n (2n−1)</th><th>Jumlah n Suku (Sₙ)</th><th>Bentuk Persegi</th></tr>
+      <tr><td>1</td><td>1</td><td>1 = 1²</td><td>●</td></tr>
+      <tr><td>2</td><td>3</td><td>1+3 = 4 = 2²</td><td>●● / ●●</td></tr>
+      <tr><td>3</td><td>5</td><td>1+3+5 = 9 = 3²</td><td>●●● / ●●● / ●●●</td></tr>
+      <tr><td>4</td><td>7</td><td>1+3+5+7 = 16 = 4²</td><td>4×4</td></tr>
+      <tr><td>5</td><td>9</td><td>1+3+5+7+9 = 25 = 5²</td><td>5×5</td></tr>
+      <tr><td>10</td><td>19</td><td>100 = 10²</td><td>10×10</td></tr>
+      <tr><td>20</td><td>39</td><td>400 = 20²</td><td>20×20</td></tr>
+    </table>
+
+    <div class="box box-case">
+      <span class="label">📖 Studi Kasus 1: Susunan Kursi Bioskop</span>
+      <p>Sebuah bioskop mini menyusun kursi dengan pola ganjil: baris 1 = 1 kursi, baris 2 = 3 kursi, baris 3 = 5 kursi, dan seterusnya. Jika bioskop memiliki 12 baris, berapa total kursi?</p>
+      <p style="margin:0"><strong>Penyelesaian:</strong> Total = 1 + 3 + 5 + … + (2·12−1) = 12² = <strong>144 kursi</strong>. Tanpa teorema Pythagoras, siswa harus menjumlahkan 12 bilangan satu per satu. Dengan teorema, cukup kuadratkan jumlah baris!</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="container">
+    <h2 class="sec">2.3 Pola Bilangan Genap</h2>
+    <p>Pola bilangan genap positif adalah barisan: <strong>2, 4, 6, 8, 10, 12, …</strong> Dengan beda b = 2 dan suku pertama a = 2, diperoleh:</p>
+    <p style="text-align:center;font-size:1.1rem;font-weight:700;color:var(--primary)">Uₙ = 2 + (n − 1) × 2 = <strong>2n</strong></p>
+    <p>Jumlah n suku pertama genap dapat diturunkan dari jumlah ganjil:</p>
+    <p style="text-align:center;font-size:1.1rem;font-weight:700;color:var(--primary)">2 + 4 + 6 + … + 2n = 2(1 + 2 + 3 + … + n) = 2 · n(n+1)/2 = <strong>n(n + 1)</strong></p>
+
+    <h3 class="sub">Tabel 2.3 — Pola Bilangan Genap dan Jumlah Kumulatifnya</h3>
+    <table>
+      <tr><th>n</th><th>Suku ke-n (2n)</th><th>Jumlah n Suku (Sₙ = n(n+1))</th></tr>
+      <tr><td>1</td><td>2</td><td>1 × 2 = 2</td></tr>
+      <tr><td>2</td><td>4</td><td>2 × 3 = 6</td></tr>
+      <tr><td>3</td><td>6</td><td>3 × 4 = 12</td></tr>
+      <tr><td>4</td><td>8</td><td>4 × 5 = 20</td></tr>
+      <tr><td>5</td><td>10</td><td>5 × 6 = 30</td></tr>
+      <tr><td>10</td><td>20</td><td>10 × 11 = 110</td></tr>
+      <tr><td>20</td><td>40</td><td>20 × 21 = 420</td></tr>
+    </table>
+
+    <div class="box box-case">
+      <span class="label">📖 Studi Kasus 2: Penomoran Halaman Buku</span>
+      <p>Dalam buku cetak, halaman <strong>ganjil selalu di kanan</strong> (halaman 1, 3, 5, …) dan halaman <strong>genap selalu di kiri</strong> (halaman 2, 4, 6, …). Mengapa? Karena buku dibuka dari kanan (tradisi Latin), sehingga halaman pertama yang terlihat adalah halaman 1 (ganjil) di sisi kanan. Setiap lembaran kertas memuat 2 halaman: satu ganjil (kanan) dan satu genap (kiri).</p>
+      <p style="margin:0"><strong>Aplikasi:</strong> Jika sebuah buku memiliki 320 halaman, maka terdapat 320/2 = <strong>160 lembar kertas</strong>. Halaman ganjil terakhir = 319, halaman genap terakhir = 320. Pola ganjil-genap mengatur seluruh industri penerbitan!</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec">2.4 Perbandingan Komprehensif: Ganjil vs Genap</h2>
+
+    <h3 class="sub">Tabel 2.4 — Perbandingan Pola Ganjil dan Genap</h3>
+    <table>
+      <tr><th>Aspek</th><th>Pola Ganjil</th><th>Pola Genap</th></tr>
+      <tr><td>Suku-suku Awal</td><td>1, 3, 5, 7, 9, …</td><td>2, 4, 6, 8, 10, …</td></tr>
+      <tr><td>Rumus Suku ke-n</td><td>Uₙ = 2n − 1</td><td>Uₙ = 2n</td></tr>
+      <tr><td>Beda (b)</td><td>2</td><td>2</td></tr>
+      <tr><td>Suku Pertama (a)</td><td>1</td><td>2</td></tr>
+      <tr><td>Jumlah n Suku (Sₙ)</td><td>n²</td><td>n(n + 1)</td></tr>
+      <tr><td>Hubungan dengan Kuadrat</td><td>Langsung: Sₙ = n²</td><td>Tidak langsung: Sₙ = n² + n</td></tr>
+      <tr><td>Representasi Visual</td><td>Persegi (gnomon)</td><td>Persegi panjang n × (n+1)</td></tr>
+      <tr><td>Aplikasi Umum</td><td>Shalat witir, nomor rumah kiri, halaman kanan buku</td><td>Sistem biner, nomor rumah kanan, halaman kiri buku</td></tr>
+      <tr><td>Sifat Khusus</td><td>Jumlah dua ganjil = genap</td><td>Jumlah dua genap = genap</td></tr>
+    </table>
+
+    <h3 class="sub">Tabel 2.5 — Sifat Operasi Paritas (Penting untuk Penalaran!)</h3>
+    <table>
+      <tr><th>Operasi</th><th>Hasil</th><th>Contoh</th><th>Alasan</th></tr>
+      <tr><td>Ganjil + Ganjil</td><td><strong>Genap</strong></td><td>3 + 5 = 8</td><td>(2a+1)+(2b+1) = 2(a+b+1)</td></tr>
+      <tr><td>Genap + Genap</td><td><strong>Genap</strong></td><td>4 + 6 = 10</td><td>2a + 2b = 2(a+b)</td></tr>
+      <tr><td>Ganjil + Genap</td><td><strong>Ganjil</strong></td><td>3 + 4 = 7</td><td>(2a+1)+2b = 2(a+b)+1</td></tr>
+      <tr><td>Ganjil × Ganjil</td><td><strong>Ganjil</strong></td><td>3 × 5 = 15</td><td>(2a+1)(2b+1) = 4ab+2a+2b+1 = ganjil</td></tr>
+      <tr><td>Genap × Genap</td><td><strong>Genap</strong></td><td>4 × 6 = 24</td><td>2a × 2b = 4ab = 2(2ab)</td></tr>
+      <tr><td>Ganjil × Genap</td><td><strong>Genap</strong></td><td>3 × 4 = 12</td><td>(2a+1) × 2b = 2(2ab+b)</td></tr>
+      <tr><td>Ganjil²</td><td><strong>Ganjil</strong></td><td>5² = 25</td><td>Ganjil × Ganjil = Ganjil</td></tr>
+      <tr><td>Genap²</td><td><strong>Genap</strong></td><td>6² = 36</td><td>Genap × Genap = Genap</td></tr>
+    </table>
+
+    <div class="box box-warn">
+      <span class="label">⚠️ Kesalahan Umum Siswa</span>
+      <ul style="margin-bottom:0">
+        <li>Mengira 0 bukan bilangan genap (padahal 0 = 2 × 0, jadi genap).</li>
+        <li>Mengira bilangan negatif tidak punya paritas (padahal −3 ganjil, −4 genap).</li>
+        <li>Menghafal "ganjil + ganjil = ganjil" (salah! seharusnya genap).</li>
+        <li>Tertukar rumus: menggunakan 2n untuk ganjil dan 2n−1 untuk genap.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="container">
+    <h2 class="sec">2.5 Landasan Teori Pembelajaran</h2>
+    <p>Pembelajaran pola ganjil-genap paling efektif jika mengikuti pendekatan <strong>konkret → visual → simbolik</strong> (Bruner) dan <strong>representasi berganda</strong> (Van de Walle).</p>
+
+    <h3 class="sub">Tabel 2.6 — Teori Pendukung dan Implementasinya</h3>
+    <table>
+      <tr><th>Teori</th><th>Tokoh</th><th>Inti Teori</th><th>Implementasi di Pertemuan 2</th></tr>
+      <tr><td>Enactive–Iconic–Symbolic</td><td>Jerome Bruner (1966)</td><td>Belajar: benda nyata → gambar → simbol</td><td>Menyusun kancing berpasangan (enaktif) → gambar titik persegi (ikonik) → rumus Uₙ = 2n−1 (simbolik)</td></tr>
+      <tr><td>Representasi Berganda</td><td>Van de Walle (2013)</td><td>Konsep matematika harus disajikan dalam minimal 3 representasi</td><td>Ganjil disajikan sebagai: (1) benda berpasangan, (2) gambar gnomon, (3) rumus 2n−1</td></tr>
+      <tr><td>Penalaran Proposisional</td><td>Jean Piaget (1972)</td><td>Remaja awal mampu menalar "jika-maka" abstrak</td><td>Membuktikan sifat "ganjil + ganjil = genap" dengan aljabar (2a+1)+(2b+1) = 2(a+b+1)</td></tr>
+      <tr><td>Standar NCTM: Number &amp; Operations</td><td>NCTM (2000)</td><td>Siswa harus memahami sifat bilangan dan operasinya</td><td>Tabel sifat operasi paritas (2.5) sebagai latihan penalaran deduktif</td></tr>
+      <tr><td>Matematika Realistik</td><td>Freudenthal (1983)</td><td>Matematika berasal dari situasi nyata</td><td>Konteks penomoran halaman buku, nomor rumah, susunan kursi bioskop</td></tr>
+    </table>
+
+    <div class="video">
+      <div class="play">🎬</div>
+      <strong>Video: Pembuktian Visual 1+3+5+… = n²</strong>
+      <p style="text-align:center;margin:6px 0 0">Animasi menunjukkan bagaimana setiap bilangan ganjil "menambah lapisan" pada persegi, membuktikan teorema Pythagoras secara visual.</p>
+      <small>Sumber: YouTube / Kanal Pendidikan — [tanam iframe video Anda di sini]</small>
+    </div>
+
+    <div class="box box-case">
+      <span class="label">📖 Studi Kasus 3: Pembuktian Sifat "Ganjil + Ganjil = Genap"</span>
+      <p><strong>Pernyataan:</strong> Jumlah dua bilangan ganjil selalu genap.<br>
+      <strong>Bukti aljabar:</strong> Misalkan dua bilangan ganjil adalah (2a + 1) dan (2b + 1), dengan a, b ∈ ℤ.<br>
+      Jumlah = (2a + 1) + (2b + 1) = 2a + 2b + 2 = 2(a + b + 1).<br>
+      Karena (a + b + 1) adalah bilangan bulat, maka 2(a + b + 1) berbentuk 2k → <strong>genap</strong>. ∎</p>
+      <p style="margin:0"><strong>Pembelajaran:</strong> Siswa kelas 9 sudah mampu mengikuti bukti formal sederhana seperti ini. Ini adalah latihan pertama berpikir deduktif — fondasi geometri dan aljabar lanjut.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec">2.6 Aplikasi Ganjil-Genap dalam Kehidupan dan Teknologi</h2>
+    <ul>
+      <li><strong>Penomoran Rumah:</strong> Sisi kiri jalan = ganjil (1, 3, 5, …), sisi kanan = genap (2, 4, 6, …). Aturan ini memudahkan navigasi dan pengiriman.</li>
+      <li><strong>Penomoran Halaman Buku:</strong> Ganjil di kanan, genap di kiri — standar industri penerbitan global.</li>
+      <li><strong>Sistem Biner (Komputer):</strong> Seluruh data digital direpresentasikan sebagai 0 (genap) dan 1 (ganjil). Paritas bit digunakan untuk deteksi error dalam transmisi data.</li>
+      <li><strong>Shalat Witir:</strong> Rasulullah ﷺ menganjurkan shalat malam dengan rakaat ganjil (1, 3, 5, 7, 11) sebagai simbol keesaan Allah.</li>
+      <li><strong>Kalender Hijriah:</strong> Bulan-bulan ganjil (Muharram, Rabiul Awal, …) memiliki 30 hari, bulan genap (Safar, Rabiul Akhir, …) 29 hari — pola ganjil-genap mengatur kalender Islam.</li>
+      <li><strong>Olahraga:</strong> Dalam turnamen round-robin dengan n tim, jika n ganjil maka ada 1 tim "bye" setiap ronde; jika n genap, semua tim bertanding.</li>
+    </ul>
+
+    <div class="box box-tip">
+      <span class="label">💡 Tips Menghafal Rumus Tanpa Lupa</span>
+      <p style="margin:0"><strong>Ganjil = 2n − 1:</strong> ingat "ganjil itu kurang 1 dari genap". <strong>Genap = 2n:</strong> ingat "genap itu dua kali lipat". <strong>Jumlah ganjil = n²:</strong> ingat "ganjil membangun persegi". <strong>Jumlah genap = n(n+1):</strong> ingat "genap membangun persegi panjang".</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#eef2ff">
+  <div class="container">
+    <h2 class="sec">Kesimpulan</h2>
+    <ol>
+      <li>Bilangan genap berbentuk 2k, bilangan ganjil berbentuk 2k + 1 (atau 2k − 1), dengan k ∈ ℤ.</li>
+      <li>Pola ganjil: Uₙ = 2n − 1; jumlah n suku pertama = n² (teorema Pythagoras).</li>
+      <li>Pola genap: Uₙ = 2n; jumlah n suku pertama = n(n + 1).</li>
+      <li>Sifat operasi paritas: ganjil + ganjil = genap; genap + genap = genap; ganjil + genap = ganjil; ganjil × ganjil = ganjil; lainnya genap.</li>
+      <li>Bilangan 0 adalah genap; bilangan negatif juga memiliki paritas.</li>
+      <li>Ganjil-genap muncul di mana-mana: penomoran rumah, halaman buku, sistem biner, shalat witir, dan kalender Hijriah.</li>
+      <li>Secara spiritual, Allah bersumpah dengan ganjil dan genap (QS. Al-Fajr: 1–3), menunjukkan keduanya adalah pasangan kosmis yang menyeimbangkan alam semesta.</li>
+    </ol>
+    <p>Materi ini menjadi fondasi Pertemuan 3 (Pola Persegi dan Persegi Panjang) — di mana bilangan kuadrat (hasil jumlah ganjil) akan dipelajari lebih dalam.</p>
+
+    <h2 class="sec" style="margin-top:34px">📚 Daftar Pustaka</h2>
+    <ul style="font-size:.92rem">
+      <li>As'ari, A. R., dkk. (2021). <em>Matematika untuk SMP/MTs Kelas IX</em>. Jakarta: Pusat Kurikulum dan Perbukuan, Kemendikbudristek.</li>
+      <li>Bruner, J. S. (1966). <em>Toward a Theory of Instruction</em>. Cambridge: Harvard University Press.</li>
+      <li>Cholik Adiningsih &amp; Sugiyono. (2018). <em>Matematika SMP Kelas IX</em>. Jakarta: Erlangga.</li>
+      <li>Freudenthal, H. (1983). <em>Didactics of Mathematics as a Scientific Discipline</em>. Dordrecht: Reidel.</li>
+      <li>Ibnu Katsir. (2000). <em>Tafsir Al-Qur'an Al-'Azhim</em>. Beirut: Dar Thayyibah. (Tafsir QS. Al-Fajr: 1–3).</li>
+      <li>National Council of Teachers of Mathematics (NCTM). (2000). <em>Principles and Standards for School Mathematics</em>. Reston, VA: NCTM.</li>
+      <li>Van de Walle, J. A., Karp, K. S., &amp; Bay-Williams, J. M. (2013). <em>Elementary and Middle School Mathematics: Teaching Developmentally</em> (8th ed.). Boston: Pearson.</li>
+      <li>Wirodikromo, S. (2016). <em>Matematika untuk SMP Kelas IX</em>. Jakarta: Erlangga.</li>
+      <li>Rahmi, Radhiatur. (2026). <em>MATEMATIKA ANDA: Pola Bilangan &amp; Bangun Ruang Kelas 9</em>. Buat Lembaga Anda Press.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="ujian">
+  <div class="container">
+    <div class="exam">
+      <h2>📋 Uji Formatif 2: Pola Bilangan Ganjil dan Genap</h2>
+      <p class="meta">📝 Bagian A: Pilihan Ganda (10 soal, skor 10/soal) &nbsp;•&nbsp; ✍️ Bagian B: Essay (5 soal, skor 20/soal)<br>
+      📚 Materi: definisi ganjil-genap, rumus Uₙ, jumlah n suku, sifat operasi paritas, dan aplikasi</p>
+
+      <form id="examForm" action="https://formsubmit.co/radhiaturrahmi1@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 2 — MATEMATIKA ANDA (Radhiatur Rahmi)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="Skor_Pilihan_Ganda" id="hPG">
+        <input type="hidden" name="Skor_Essay" id="hEss">
+        <input type="hidden" name="Skor_Total" id="hTotal">
+        <input type="hidden" name="Nilai_Akhir" id="hNilai">
+        <input type="hidden" name="Predikat" id="hGrade">
+        <input type="hidden" name="Rincian_Jawaban" id="hJawab">
+
+        <fieldset>
+          <legend>📋 Data Peserta Ujian</legend>
+          <div class="grid2">
+            <div><label class="f">* Nama Lengkap</label><input type="text" name="Nama_Peserta" id="dNama" required placeholder="Nama lengkap siswa"></div>
+            <div><label class="f">NIS / NISN</label><input type="text" name="NIS" id="dNIS" placeholder="Nomor induk siswa"></div>
+            <div><label class="f">* Kelas</label>
+              <select name="Kelas" id="dKelas" required>
+                <option value="">— Pilih Kelas —</option>
+                <option>IX - 1</option><option>IX - 2</option><option>IX - 3</option><option>IX - 4</option>
+                <option>IX - 5</option><option>IX - 6</option><option>IX - 7</option><option>IX - 8</option><option>IX - 9</option>
+              </select></div>
+            <div><label class="f">* Sekolah</label><input type="text" name="Sekolah" id="dSekolah" required placeholder="Nama SMP/MTs"></div>
+            <div><label class="f">* Tanggal Ujian</label><input type="date" name="Tanggal_Ujian" id="dTanggal" required></div>
+            <div><label class="f">Asal Daerah / Kota</label><input type="text" name="Daerah" placeholder="Opsional"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>📋 Bagian A — Pilihan Ganda</legend>
+          <p style="font-size:.88rem;color:var(--muted)">⚠️ Jawab semua 10 soal. Skor 10 per soal.</p>
+          <div id="pgContainer"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>✍️ Bagian B — Essay</legend>
+          <p style="font-size:.88rem;color:var(--muted)">⚠️ Jawab semua 5 essay. Skor 20 per soal (skor otomatis = skor awal; penilaian akhir oleh guru).</p>
+          <div id="essayContainer"></div>
+        </fieldset>
+
+        <div class="result" id="resultBox">
+          <div style="font-size:.95rem;opacity:.9">HASIL UJI FORMATIF ANDA</div>
+          <div class="big" id="skorTotal">0</div>
+          <div id="rincian">Bagian A (PG): 0/100 | Bagian B (Essay): 0/100 | Nilai Akhir: 0/100</div>
+          <div class="grade" id="predikat">—</div>
+        </div>
+
+        <div class="btns">
+          <button type="button" class="btn btn-green" onclick="kirimJawaban()">✉️ KIRIM JAWABAN &amp; LIHAT HASIL</button>
+          <button type="button" class="btn btn-blue" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-amber" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-gray" onclick="emailGuru()">✉️ KIRIM EMAIL PENULIS/GURU</button>
+          <button type="button" class="btn btn-red" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="topnav">
+      <a class="btn btn-light" style="background:#fff;border:2px solid var(--primary);color:var(--primary)" href="1.html">← Pertemuan 1</a>
+      <a class="btn btn-light" style="background:#fff;border:2px solid var(--primary);color:var(--primary)" href="index.html#toc">← Daftar Isi</a>
+      <a class="btn btn-light" style="background:#fff;border:2px solid var(--primary);color:var(--primary)" href="#top">↑ Ke Atas</a>
+      <a class="btn btn-amber" href="3.html">Pertemuan 3: Pola Bilangan Persegi dan Persegi Panjang →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Radhiatur Rahmi — Buat Lembaga Anda | 📧 <a href="mailto:radhiaturrahmi1@gmail.com" style="color:#93c5fd">radhiaturrahmi1@gmail.com</a><br>
+  <em style="color:var(--accent)">"Allah bersumpah dengan yang genap dan yang ganjil — dua irama yang menggerakkan seluruh alam semesta."</em>
+</footer>
+
+<script>
+const PG = [
+ {q:"Rumus suku ke-n dari pola bilangan ganjil 1, 3, 5, 7, … adalah…",o:["2n","2n + 1","2n − 1","n²"],k:2},
+ {q:"Suku ke-20 dari pola bilangan genap 2, 4, 6, 8, … adalah…",o:["20","38","40","42"],k:2},
+ {q:"Jumlah 10 suku pertama pola bilangan ganjil (1 + 3 + 5 + … + 19) adalah…",o:["90","100","110","120"],k:1},
+ {q:"Hasil dari bilangan ganjil + bilangan ganjil adalah…",o:["Ganjil","Genap","Nol","Tidak tentu"],k:1},
+ {q:"Hasil dari bilangan ganjil × bilangan genap adalah…",o:["Ganjil","Genap","Nol","Negatif"],k:1},
+ {q:"Bilangan ganjil antara 10 dan 20 ada … bilangan.",o:["4","5","6","10"],k:1},
+ {q:"Jika n adalah bilangan genap, maka n² adalah…",o:["Ganjil","Genap","Prima","Tidak tentu"],k:1},
+ {q:"Jumlah 5 suku pertama pola bilangan genap (2 + 4 + 6 + 8 + 10) adalah…",o:["25","30","35","40"],k:1},
+ {q:"Rumus jumlah n suku pertama pola bilangan genap adalah…",o:["n²","n(n+1)","2n","n(n−1)"],k:1},
+ {q:"Dalam penomoran halaman buku, halaman ganjil selalu terletak di…",o:["Kiri","Kanan","Tengah","Belakang"],k:1}
+];
+const ESSAY = [
+ {q:"Buktikan dengan contoh dan penalaran bahwa jumlah n suku pertama bilangan ganjil selalu sama dengan n²! Gunakan n = 5 sebagai ilustrasi!",kw:["1","3","5","7","9","25","5²","kuadrat","persegi"]},
+ {q:"Buatlah tabel lengkap sifat operasi paritas (ganjil/genap) untuk penjumlahan dan perkalian! Berikan masing-masing 2 contoh numerik!",kw:["tabel","ganjil","genap","penjumlahan","perkalian","contoh"]},
+ {q:"Sebuah bioskop menyusun kursi dengan pola: baris 1 = 1 kursi, baris 2 = 3 kursi, baris 3 = 5 kursi, dst. Jika bioskop memiliki 15 baris, berapa total kursi? Jelaskan rumus yang Anda gunakan!",kw:["15","225","15²","kuadrat","ganjil","225"]},
+ {q:"Jelaskan mengapa halaman ganjil dalam buku selalu di sebelah kanan dan halaman genap di sebelah kiri! Hubungkan dengan konsep ganjil-genap dan industri penerbitan!",kw:["kanan","kiri","lembaran","buku","cetak","tradisi"]},
+ {q:"Hubungkan bilangan ganjil dengan nilai spiritual dalam Islam! Sebutkan minimal 2 dalil (Al-Qur'an atau hadits) dan jelaskan maknanya!",kw:["witir","fajr","asy-syaf","al-watr","ganjil","allah","rasulullah"]}
+];
+const LETTERS=["a","b","c","d"];
+
+const pgC=document.getElementById("pgContainer");
+PG.forEach((s,i)=>{
+ pgC.insertAdjacentHTML("beforeend",`<div class="q"><div class="qt">${i+1}. ${s.q}</div>${s.o.map((o,j)=>`<label class="opt"><input type="radio" name="soal${i+1}" value="${j}" onchange="hitung()"> ${LETTERS[j]}. ${o}</label>`).join("")}</div>`);
+});
+const esC=document.getElementById("essayContainer");
+ESSAY.forEach((s,i)=>{
+ esC.insertAdjacentHTML("beforeend",`<div class="q"><div class="qt">${i+1}. ${s.q}</div><textarea name="essay${i+1}" id="essay${i+1}" placeholder="Tuliskan jawaban Anda di sini…" oninput="hitung()"></textarea></div>`);
+});
+
+let skorPG=0, skorEss=0, total=0, nilai=0, grade="—";
+function essayScore(txt,kw){
+  const t=txt.toLowerCase().trim();
+  if(t.length<15) return 0;
+  const m=kw.filter(k=>t.includes(k)).length;
+  return Math.min(20, 10 + m*3);
+}
+function hitung(){
+  skorPG=0;
+  PG.forEach((s,i)=>{
+    const sel=document.querySelector(`input[name="soal${i+1}"]:checked`);
+    if(sel && +sel.value===s.k) skorPG+=10;
+  });
+  skorEss=0;
+  ESSAY.forEach((s,i)=>{ skorEss+=essayScore(document.getElementById("essay"+(i+1)).value,s.kw); });
+  total=skorPG+skorEss;
+  nilai=Math.round(total/2);
+  grade = nilai>=85?"A (Sangat Baik)": nilai>=70?"B (Baik)": nilai>=55?"C (Cukup)":"D (Perlu Remedial)";
+  document.getElementById("skorTotal").textContent=nilai;
+  document.getElementById("rincian").textContent=`Bagian A (PG): ${skorPG}/100 | Bagian B (Essay): ${skorEss}/100 | Total: ${total}/200`;
+  document.getElementById("predikat").textContent=grade;
+}
+hitung();
+
+function ringkasanJawaban(){
+  let s="";
+  PG.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="soal${i+1}"]:checked`);
+    s+=`PG${i+1}: ${sel?LETTERS[+sel.value]+". "+q.o[+sel.value]:"(kosong)"} | Kunci: ${LETTERS[q.k]}. ${q.o[q.k]}\n`;
+  });
+  ESSAY.forEach((q,i)=>{ s+=`Essay${i+1}: ${document.getElementById("essay"+(i+1)).value||"(kosong)"}\n`; });
+  return s;
+}
+function validasi(){
+  const miss=[];
+  if(!document.getElementById("dNama").value.trim())miss.push("Nama Lengkap");
+  if(!document.getElementById("dKelas").value)miss.push("Kelas");
+  if(!document.getElementById("dSekolah").value.trim())miss.push("Sekolah");
+  if(!document.getElementById("dTanggal").value)miss.push("Tanggal Ujian");
+  let pgKosong=0, esKosong=0;
+  PG.forEach((q,i)=>{ if(!document.querySelector(`input[name="soal${i+1}"]:checked`))pgKosong++; });
+  ESSAY.forEach((q,i)=>{ if(!document.getElementById("essay"+(i+1)).value.trim())esKosong++; });
+  if(pgKosong)miss.push(`${pgKosong} soal PG belum dijawab`);
+  if(esKosong)miss.push(`${esKosong} essay belum diisi`);
+  return miss;
+}
+function kirimJawaban(){
+  const miss=validasi();
+  if(miss.length){ alert("⚠️ Mohon lengkapi terlebih dahulu:\n• "+miss.join("\n• ")); return; }
+  hitung();
+  document.getElementById("hPG").value=skorPG;
+  document.getElementById("hEss").value=skorEss;
+  document.getElementById("hTotal").value=total;
+  document.getElementById("hNilai").value=nilai;
+  document.getElementById("hGrade").value=grade;
+  document.getElementById("hJawab").value=ringkasanJawaban();
+  alert(`✅ Nilai Anda: ${nilai}/100 (${grade}).\n\nJawaban akan dikirim ke email penulis (radhiaturrahmi1@gmail.com) sebagai pesan email baru yang terformat tabel.`);
+  document.getElementById("examForm").submit();
+}
+function unduhPDF(){
+  if(validasi().length){ if(!confirm("Beberapa data/jawaban belum lengkap. Lanjut cetak PDF?")) return; }
+  window.print();
+}
+function unduhSkor(){
+  hitung();
+  const n=document.getElementById("dNama").value||"(tanpa nama)";
+  const txt=`HASIL UJI FORMATIF — PERTEMUAN 2\nMATEMATIKA ANDA — Radhiatur Rahmi\n====================================\nNama    : ${n}\nKelas   : ${document.getElementById("dKelas").value||"-"}\nSekolah : ${document.getElementById("dSekolah").value||"-"}\nTanggal : ${document.getElementById("dTanggal").value||"-"}\n\nBagian A (PG)     : ${skorPG}/100\nBagian B (Essay)  : ${skorEss}/100\nSkor Total        : ${total}/200\nNILAI AKHIR       : ${nilai}/100\nPREDIKAT          : ${grade}`;
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));
+  a.download="Skor_Uji_Formatif_Pertemuan2.txt";
+  a.click();
+}
+function emailGuru(){
+  hitung();
+  const n=document.getElementById("dNama").value||"(tanpa nama)";
+  const body=encodeURIComponent(`Nama: ${n}\nKelas: ${document.getElementById("dKelas").value}\nSekolah: ${document.getElementById("dSekolah").value}\nTanggal: ${document.getElementById("dTanggal").value}\n\nSkor PG: ${skorPG}/100\nSkor Essay: ${skorEss}/100\nNilai Akhir: ${nilai}/100 (${grade})`);
+  location.href=`mailto:radhiaturrahmi1@gmail.com?subject=${encodeURIComponent("Laporan Nilai Uji Formatif Pertemuan 2 — "+n)}&body=${body}`;
+}
+function mulaiUlang(){
+  if(!confirm("Yakin ingin mengosongkan semua jawaban?")) return;
+  document.getElementById("examForm").reset();
+  hitung();
+  document.getElementById("ujian").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>

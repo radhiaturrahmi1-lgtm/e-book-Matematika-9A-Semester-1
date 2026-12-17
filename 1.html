@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 1: Pengertian dan Konsep Pola Bilangan — MATEMATIKA ANDA</title>
+<style>
+  :root{--primary:#1e3a8a;--primary2:#2563eb;--accent:#f59e0b;--dark:#0f172a;--light:#f8fafc;--muted:#64748b;--ok:#10b981;--danger:#dc2626}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+  html{scroll-behavior:smooth}
+  body{background:var(--light);color:var(--dark);line-height:1.7}
+  a{color:var(--primary2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{max-width:960px;margin:0 auto;padding:0 20px}
+  /* NAVBAR */
+  nav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.96);color:#fff;backdrop-filter:blur(6px)}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 20px;max-width:960px;margin:auto}
+  .brand{font-weight:800}.brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:16px;font-size:.9rem;flex-wrap:wrap}
+  .nav-links a{color:#e2e8f0}.nav-links a:hover{color:var(--accent);text-decoration:none}
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--primary),var(--primary2) 60%,#7c3aed);color:#fff;padding:56px 0;text-align:center}
+  .hero .chip{display:inline-block;background:var(--accent);color:var(--dark);font-weight:800;border-radius:999px;padding:6px 18px;margin-bottom:14px}
+  .hero h1{font-size:2.1rem;margin-bottom:10px}
+  .hero p{max-width:680px;margin:0 auto;opacity:.92}
+  .hero-btns{margin-top:22px}
+  .btn{display:inline-block;padding:11px 22px;border-radius:10px;font-weight:700;margin:4px;transition:.2s;border:none;cursor:pointer;font-size:.95rem}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.2)}
+  .btn-light{background:#fff;color:var(--primary)}
+  .btn-amber{background:var(--accent);color:var(--dark)}
+  .btn-green{background:var(--ok);color:#fff}
+  .btn-blue{background:var(--primary2);color:#fff}
+  .btn-red{background:var(--danger);color:#fff}
+  .btn-gray{background:#475569;color:#fff}
+  /* SECTIONS */
+  section{padding:44px 0}
+  h2.sec{color:var(--primary);font-size:1.5rem;border-left:6px solid var(--accent);padding-left:14px;margin-bottom:18px}
+  h3.sub{color:var(--primary2);margin:24px 0 10px;font-size:1.15rem}
+  p{margin-bottom:14px;text-align:justify}
+  ul,ol{margin:0 0 16px 26px}
+  li{margin-bottom:6px}
+  .box{border-radius:12px;padding:20px 24px;margin:22px 0;box-shadow:0 4px 16px rgba(15,23,42,.07)}
+  .box-key{background:#eff6ff;border-left:6px solid var(--primary2)}
+  .box-case{background:#fff7ed;border-left:6px solid var(--accent)}
+  .box-tip{background:#ecfdf5;border-left:6px solid var(--ok)}
+  .box-warn{background:#fef2f2;border-left:6px solid var(--danger)}
+  .box-dalil{background:linear-gradient(135deg,#064e3b,#047857);color:#fff;border-left:6px solid var(--accent)}
+  .box-dalil .ar{font-size:1.35rem;text-align:right;direction:rtl;font-family:'Traditional Arabic','Amiri',serif;line-height:2;margin:10px 0}
+  .box h4{margin-bottom:8px}
+  .box .label{font-weight:800;display:block;margin-bottom:6px}
+  /* VIDEO */
+  .video{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:26px;text-align:center;margin:24px 0}
+  .video .play{font-size:2.4rem}
+  .video small{color:#94a3b8}
+  /* TABLES */
+  table{width:100%;border-collapse:collapse;background:#fff;margin:18px 0;font-size:.92rem;box-shadow:0 4px 14px rgba(15,23,42,.06);border-radius:10px;overflow:hidden}
+  th{background:var(--primary);color:#fff;padding:11px 14px;text-align:left}
+  td{padding:10px 14px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+  tr:nth-child(even) td{background:#f8fafc}
+  .center{text-align:center}
+  /* FORM */
+  .exam{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(15,23,42,.1);padding:30px;margin:30px 0}
+  .exam h2{color:var(--primary);text-align:center;font-size:1.4rem}
+  .exam .meta{text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:20px}
+  fieldset{border:2px solid #e2e8f0;border-radius:12px;padding:18px;margin-bottom:22px}
+  legend{font-weight:800;color:var(--primary);padding:0 10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label.f{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+  input[type=text],input[type=date],select,textarea{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary2);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .q{margin-bottom:16px;padding:12px 14px;background:#f8fafc;border-radius:10px}
+  .q .qt{font-weight:700;margin-bottom:8px}
+  .opt{display:block;padding:7px 10px;border:1.5px solid #e2e8f0;border-radius:8px;margin:5px 0;cursor:pointer;font-size:.93rem;background:#fff}
+  .opt:hover{border-color:var(--primary2)}
+  .opt input{margin-right:8px}
+  textarea{min-height:90px;resize:vertical}
+  .result{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;border-radius:14px;padding:22px;text-align:center;margin:20px 0}
+  .result .big{font-size:2.6rem;font-weight:900}
+  .result .grade{display:inline-block;background:var(--accent);color:var(--dark);font-weight:800;border-radius:999px;padding:4px 18px;margin-top:6px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  footer{background:var(--dark);color:#cbd5e1;text-align:center;padding:26px;font-size:.9rem;margin-top:40px}
+  .topnav{text-align:center;margin:26px 0}
+  @media(max-width:700px){.grid2{grid-template-columns:1fr}.hero h1{font-size:1.5rem}}
+  @media print{nav,.hero-btns,.btns,.video,.topnav{display:none!important}body{background:#fff}.exam{box-shadow:none;border:1px solid #ccc}.box{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body id="top">
+
+<!-- ============ NAVBAR ============ -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand">📘 MATEMATIKA <span>ANDA</span></div>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#about">Tentang</a>
+      <a href="index.html#toc">Daftar Isi</a>
+      <a href="index.html#author">Penulis</a>
+      <a href="index.html#cta">Pesan Buku</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO BAB ============ -->
+<header class="hero">
+  <div class="container">
+    <span class="chip">PERTEMUAN 1 • BAB 1</span>
+    <h1>Pengertian dan Konsep Pola Bilangan</h1>
+    <p>Memahami makna barisan dan pola bilangan, istilah-istilah dasarnya (suku, beda, deret), serta menemukan keteraturan angka di sekitar kita — fondasi awal menguasai Pola Bilangan dan Bangun Ruang kelas 9.</p>
+    <div class="hero-btns">
+      <a class="btn btn-light" href="index.html#toc">← Kembali ke Daftar Isi</a>
+      <a class="btn btn-amber" href="#sub1">Mulai Membaca</a>
+      <a class="btn btn-light" href="2.html">Pertemuan 2 →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PENDAHULUAN ============ -->
+<section>
+  <div class="container">
+    <h2 class="sec">Pendahuluan</h2>
+    <p>Matematika pada hakikatnya adalah <strong>ilmu tentang keteraturan (pattern science)</strong>. Sebelum siswa belajar menghafal rumus suku ke-n, mereka harus terlebih dahulu memahami <em>apa itu pola bilangan</em> dan dari mana "aturan" dalam barisan bilangan itu berasal. Pertemuan pertama ini adalah gerbang seluruh Bab 1–3 buku ini.</p>
+    <p>Banyak siswa kelas 9 menganggap pola bilangan sebagai "tebak-tebakan angka" yang acak. Padahal, pola bilangan adalah kemampuan menalar: mengamati, menduga, menguji, dan menyimpulkan aturan keteraturan. Kemampuan ini menjadi prasyarat bernalar aljabar, memahami barisan-deret di SMA, bahkan berpikir komputasi (logika pemrograman).</p>
+    <p>Dalam perspektif Islam, keteraturan bilangan adalah tanda kebesaran Allah. Matahari dan bulan beredar "menurut perhitungan" (QS. Ar-Rahman: 5), dan manusia diperintahkan menghitung tahun dan hisab (QS. Yunus: 5). Belajar pola bilangan karena itu bukan sekadar aktivitas kognitif, tetapi juga bentuk <em>tafakkur</em> — membaca tanda-tanda kebesaran Allah melalui keteraturan ciptaan-Nya.</p>
+
+    <div class="video">
+      <div class="play">🎬</div>
+      <strong>Video: Mengapa Pola Bilangan Penting?</strong>
+      <p style="text-align:center;margin:6px 0 0">Animasi pengenalan pola bilangan melalui susunan titik, korek api, dan fenomena alam.</p>
+      <small>Sumber: YouTube / Kanal Pendidikan — [tanam iframe video Anda di sini]</small>
+    </div>
+
+    <div class="box box-key">
+      <h4>🔑 Konsep Kunci</h4>
+      <ul>
+        <li><strong>Pola Bilangan:</strong> susunan bilangan yang mengikuti aturan/keteraturan tertentu sehingga dapat diprediksi suku berikutnya.</li>
+        <li><strong>Barisan Bilangan:</strong> pola bilangan yang dituliskan sebagai urutan suku U₁, U₂, U₃, …, Uₙ.</li>
+        <li><strong>Suku (Uₙ):</strong> setiap anggota pada barisan; <strong>Suku ke-n</strong> adalah rumus umum anggota ke-n.</li>
+        <li><strong>Beda (b):</strong> selisih antara dua suku yang berurutan.</li>
+        <li><strong>Deret Bilangan:</strong> jumlah dari suku-suku sebuah barisan (U₁ + U₂ + … + Uₙ = Sₙ).</li>
+      </ul>
+    </div>
+
+    <div class="box box-dalil">
+      <span class="label">🕌 Dalil &amp; Nilai Spiritual</span>
+      <div class="ar">وَالشَّمْسَ وَالْقَمَرَ حُسْبَانًا ۝ الشَّمْسُ وَالْقَمَرُ بِحُسْبَانٍ</div>
+      <p style="color:#d1fae5">"…dan matahari dan bulan (beredar) menurut perhitungan." — <strong>QS. Ar-Rahman [55]: 4–5</strong></p>
+      <div class="ar">هُوَ الَّذِي جَعَلَ الشَّمْسَ ضِيَاءً وَالْقَمَرَ نُورًا وَقَدَّرَهُ مَنَازِلَ لِتَعْلَمُوا عَدَدَ السِّنِينَ وَالْحِسَابَ</div>
+      <p style="color:#d1fae5">"Dialah yang menjadikan matahari bersinar dan bulan bercahaya, dan ditetapkan-Nya manzilah-manzilah (tempat-tempat) bagi perjalanan bulan itu, agar kamu <strong>mengetahui bilangan tahun dan perhitungan (hisab)</strong>…" — <strong>QS. Yunus [10]: 5</strong></p>
+      <p style="color:#d1fae5">Umar bin Khattab radhiyallahu 'anhu berkata: <em>"Ḥāsibū anfusakum qabla an tuḥāsabū"</em> — "Hisablah (evaluasilah) dirimu sebelum kamu dihisab." (HR. Tirmidzi). Ayat dan atsar ini menunjukkan bahwa <strong>menghitung, menertibkan angka, dan menemukan pola adalah perintah tersirat dalam Al-Qur'an</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ISI MATERI ============ -->
+<section id="sub1" style="background:#fff">
+  <div class="container">
+    <h2 class="sec">1.1 Pengertian Pola Bilangan, Barisan, dan Suku</h2>
+    <p><strong>Pola bilangan</strong> adalah susunan bilangan yang dibentuk menurut aturan tertentu. Aturan inilah yang membuat kita mampu <em>memprediksi</em> bilangan berikutnya tanpa harus menghitung dari awal. Contoh paling sederhana: 2, 4, 6, 8, … — aturannya "menambah 2", sehingga suku berikutnya pasti 10.</p>
+    <p>Apabila pola tersebut dituliskan sebagai urutan anggota, ia disebut <strong>barisan bilangan</strong>. Setiap anggota barisan disebut <strong>suku</strong>, dilambangkan Uₙ. Barisan 2, 4, 6, 8, … memiliki U₁ = 2, U₂ = 4, U₃ = 6, U₄ = 8. Jika suku-suku itu dijumlahkan (2 + 4 + 6 + 8 + …), hasilnya disebut <strong>deret bilangan</strong>, dilambangkan Sₙ.</p>
+
+    <h3 class="sub">Tabel 1.1 — Istilah Dasar Pola Bilangan</h3>
+    <table>
+      <tr><th>Istilah</th><th>Lambang</th><th>Penjelasan</th><th>Contoh (barisan 3,6,9,12,…)</th></tr>
+      <tr><td>Suku pertama</td><td>U₁</td><td>Anggota barisan yang pertama</td><td>U₁ = 3</td></tr>
+      <tr><td>Suku ke-n</td><td>Uₙ</td><td>Rumus umum anggota ke-n</td><td>Uₙ = 3n</td></tr>
+      <tr><td>Beda</td><td>b</td><td>Selisih dua suku berurutan (Uₙ₊₁ − Uₙ)</td><td>b = 3</td></tr>
+      <tr><td>Deret</td><td>Sₙ</td><td>Jumlah suku-suku barisan</td><td>3 + 6 + 9 + 12 + …</td></tr>
+      <tr><td>Aturan pola</td><td>—</td><td>Kaidah pembentuk barisan</td><td>"kelipatan 3"</td></tr>
+    </table>
+
+    <div class="box box-tip">
+      <span class="label">💡 Tips Praktis</span>
+      <p style="margin:0">Untuk mengenali pola, tanyakan tiga hal: (1) <em>apa yang berubah?</em> (2) <em>bagaimana perubahannya — tetap, bertambah, atau dikalikan?</em> (3) <em>apakah perubahan itu konsisten?</em> Jika konsisten, Anda telah menemukan aturannya.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec">1.2 Pola Bilangan vs Barisan Bilangan Biasa</h2>
+    <p>Tidak semua urutan bilangan adalah pola bilangan yang bermakna. Urutan nomor antrean 1, 2, 3, 4, … hanyalah <em>pencacah</em>; sedangkan 1, 4, 9, 16, … adalah <em>pola bilangan</em> karena ada aturan tersembunyi (bilangan kuadrat) yang dapat dirumuskan dan diprediksi.</p>
+
+    <h3 class="sub">Tabel 1.2 — Perbandingan Konsep</h3>
+    <table>
+      <tr><th>Aspek</th><th>Barisan Bilangan Biasa (Pencacah)</th><th>Pola Bilangan</th></tr>
+      <tr><td>Aturan</td><td>Hanya urutan pencacahan 1, 2, 3, …</td><td>Ada kaidah khusus yang mengikat antar-suku</td></tr>
+      <tr><td>Prediksi suku ke-n</td><td>Trivial (sama dengan n)</td><td>Perumusan: Uₙ = 2n, n², n(n+1)/2, dst.</td></tr>
+      <tr><td>Makna visual</td><td>Tidak selalu berbentuk</td><td>Dapat digambar sebagai susunan titik/benda</td></tr>
+      <tr><td>Contoh</td><td>Nomor rumah, nomor antrean</td><td>Ganjil-genap, persegi, segitiga, Fibonacci</td></tr>
+      <tr><td>Keterampilan</td><td>Membilang (counting)</td><td>Menalar (reasoning)</td></tr>
+    </table>
+
+    <div class="box box-case">
+      <span class="label">📖 Studi Kasus 1: Susunan Kursi Meja Bundar</span>
+      <p>Sebuah restoran menyusun meja bundar berjajar. 1 meja → 2 kursi; 2 meja → 4 kursi; 3 meja → 6 kursi. Seorang siswa menyimpulkan "setiap meja bertambah 2 kursi", sehingga 10 meja → 20 kursi. Namun pada susunan <em>meja persegi panjang</em> (1 meja → 4 kursi, 2 meja → 6 kursi, 3 meja → 8 kursi), aturannya "menambah 2 dari 4 awal" → Uₙ = 2n + 2, sehingga 10 meja → 22 kursi.</p>
+      <p style="margin:0"><strong>Pembelajaran:</strong> konteks susunan menentukan aturan pola. Dua susunan berbeda bisa menghasilkan rumus berbeda meski sama-sama "bertambah 2". Inilah pentingnya memahami <em>asal</em> suku, bukan hanya menghafal rumus.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="container">
+    <h2 class="sec">1.3 Jenis-Jenis Pola Bilangan Dasar</h2>
+    <p>Secara visual, pola bilangan dapat dibentuk dari susunan titik (dot pattern). Lima pola dasar berikut akan dibahas mendalam pada Pertemuan 2–4; di Pertemuan 1 ini, siswa cukup <em>mengenali dan membedakan</em> bentuknya.</p>
+
+    <h3 class="sub">Tabel 1.3 — Ringkasan Jenis Pola Bilangan</h3>
+    <table>
+      <tr><th>Jenis Pola</th><th>Suku-suku Awal</th><th>Bentuk Susunan Titik</th><th>Rumus Uₙ</th><th>Pertemuan</th></tr>
+      <tr><td>Ganjil</td><td>1, 3, 5, 7, …</td><td>● / ●●● / ●●●●●</td><td>2n − 1</td><td>2</td></tr>
+      <tr><td>Genap</td><td>2, 4, 6, 8, …</td><td>●● / ●●●● / ●●●●●●</td><td>2n</td><td>2</td></tr>
+      <tr><td>Persegi</td><td>1, 4, 9, 16, …</td><td>titik membentuk bujur sangkar</td><td>n²</td><td>3</td></tr>
+      <tr><td>Persegi Panjang</td><td>2, 6, 12, 20, …</td><td>titik membentuk persegipanjang</td><td>n(n + 1)</td><td>3</td></tr>
+      <tr><td>Segitiga</td><td>1, 3, 6, 10, …</td><td>titik membentuk segitiga</td><td>n(n + 1)/2</td><td>4</td></tr>
+      <tr><td>Fibonacci</td><td>1, 1, 2, 3, 5, 8, …</td><td>penjumlahan dua suku sebelumnya</td><td>Uₙ = Uₙ₋₁ + Uₙ₋₂</td><td>4</td></tr>
+    </table>
+
+    <h3 class="sub">Contoh Konkret di Sekitar Kita</h3>
+    <ul>
+      <li><strong>Pola ganjil:</strong> nomor rumah sisi kiri jalan (1, 3, 5, 7, …).</li>
+      <li><strong>Pola genap:</strong> nomor rumah sisi kanan (2, 4, 6, 8, …) dan nomor ban mobil.</li>
+      <li><strong>Pola persegi:</strong> susunan ubin lantai 1×1, 2×2, 3×3 → 1, 4, 9 ubin.</li>
+      <li><strong>Pola segitiga:</strong> tumpukan kaleng di gudang (baris 1, 2, 3, …) → 1, 3, 6, 10 kaleng.</li>
+      <li><strong>Fibonacci:</strong> jumlah spiral biji bunga matahari dan sisik nanas (21, 34, 55 …).</li>
+    </ul>
+
+    <div class="box box-tip">
+      <span class="label">💡 Tips Menghafal Tanpa Lupa</span>
+      <p style="margin:0">Hubungkan setiap pola dengan <em>gambar</em>: persegi = kotak, segitiga = tumpukan piramida, genap-ganjil = nomor rumah. Otak mengingat visual lebih kuat daripada simbol abstrak (sesuai teori Bruner — lihat 1.5).</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec">1.4 Langkah Menemukan Aturan Pola</h2>
+    <p>Menemukan aturan pola adalah keterampilan inti pertemuan ini. Gunakan empat langkah sistematis berikut.</p>
+    <ol>
+      <li><strong>Amati</strong> suku-suku yang diberikan dan tuliskan urutan bilangan.</li>
+      <li><strong>Buat selisih</strong> antar-suku berurutan (U₂−U₁, U₃−U₂, …).</li>
+      <li><strong>Periksa konsistensi:</strong> jika selisih tetap (b), pola berbentuk <em>Uₙ = b·n + c</em>; jika tidak tetap, cek bentuk kuadrat/deret Fibonacci.</li>
+      <li><strong>Uji rumus</strong> dengan mensubstitusi n = 1, 2, 3 — harus cocok dengan suku awal.</li>
+    </ol>
+
+    <h3 class="sub">Contoh Terkerjakan</h3>
+    <p>Barisan: 2, 5, 8, 11, …<br>
+    Selisih: 5−2 = 3; 8−5 = 3; 11−8 = 3 → beda tetap b = 3 → bentuk Uₙ = 3n + c.<br>
+    Uji n = 1: 3(1) + c = 2 → c = −1. Jadi <strong>Uₙ = 3n − 1</strong>.<br>
+    Cek n = 4: 3(4) − 1 = 11 ✔. Suku ke-20 = 3(20) − 1 = <strong>59</strong>.</p>
+
+    <div class="box box-warn">
+      <span class="label">⚠️ Kesalahan Umum Siswa</span>
+      <ul style="margin-bottom:0">
+        <li>Langsung menjawab "selisih" sebagai suku berikutnya (contoh: 2,5,8 → menjawab 11 sebagai rumus, bukan suku).</li>
+        <li>Menghafal Uₙ = 2n − 1 untuk semua pola ganjil tanpa memahami asal-usulnya.</li>
+        <li>Lupa menguji rumus dengan suku awal sebelum menyimpulkan.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="container">
+    <h2 class="sec">1.5 Landasan Teori Pembelajaran Pola Bilangan</h2>
+    <p>Pengajaran pola bilangan di kelas 9 paling efektif jika mengikuti tahapan representasi berikut.</p>
+
+    <h3 class="sub">Tabel 1.4 — Teori Pendukung dan Implementasinya</h3>
+    <table>
+      <tr><th>Teori</th><th>Tokoh</th><th>Inti Teori</th><th>Implementasi di Pertemuan 1</th></tr>
+      <tr><td>Enactive–Iconic–Symbolic</td><td>Jerome Bruner (1966)</td><td>Belajar dimulai dari benda nyata → gambar → simbol</td><td>Menyusun korek api/meja (enaktif) → gambar titik (ikonik) → Uₙ = 3n − 1 (simbolik)</td></tr>
+      <tr><td>Belajar Bermakna</td><td>David Ausubel (1968)</td><td>Pengetahuan baru dikaitkan dengan struktur kognitif yang sudah ada</td><td>Apersepsi dari nomor rumah &amp; kalender sebelum masuk definisi formal</td></tr>
+      <tr><td>Tahap Operasional Formal</td><td>Jean Piaget (1972)</td><td>Usia 12–15 mulai mampu berpikir abstrak-hipotetis</td><td>Siswa kelas 9 siap peralihan dari "pola gambar" ke "rumus Uₙ"</td></tr>
+      <tr><td>Standar Aljabar (Patterns &amp; Functions)</td><td>NCTM (2000)</td><td>Pola adalah fondasi berpikir aljabar</td><td>Setiap pola selalu diakhiri pertanyaan "bagaimana aturan umumnya?"</td></tr>
+      <tr><td>Matematika Realistik</td><td>Freudenthal (1983)</td><td>Matematika berasal dari situasi nyata (guided reinvention)</td><td>Menggunakan konteks susunan kursi, ubin, dan tumpukan kaleng</td></tr>
+    </table>
+
+    <div class="video">
+      <div class="play">🎬</div>
+      <strong>Video: Dari Korek Api ke Rumus — Pendekatan Bruner</strong>
+      <p style="text-align:center;margin:6px 0 0">Demonstrasi menyusun pola korek api lalu menurunkannya menjadi rumus suku ke-n.</p>
+      <small>Sumber: YouTube / Kanal Pendidikan — [tanam iframe video Anda di sini]</small>
+    </div>
+
+    <div class="box box-case">
+      <span class="label">📖 Studi Kasus 2: Pola Korek Api</span>
+      <p>Guru meminta siswa menyusun persegi dari korek api: 1 persegi = 4 batang, 2 persegi bersebelahan = 7 batang, 3 persegi = 10 batang. Siswa yang hanya menghafal akan kesulitan; siswa yang mengamati menemukan: "setiap persegi baru menambah 3 batang, dan yang pertama butuh 4" → Uₙ = 3n + 1.</p>
+      <p style="margin:0"><strong>Hasil:</strong> untuk 10 persegi dibutuhkan 3(10) + 1 = <strong>31 batang</strong>. Proses ini melatih <em>induksi matematis informal</em> — cikal bakal berpikir aljabar.</p>
+    </div>
+
+    <h3 class="sub">Contoh Konkrent Tambahan: Pola Tabungan</h3>
+    <p>Rina menabung Rp2.000 pada minggu pertama, lalu setiap minggu bertambah Rp1.000. Total tabungan membentuk barisan 2.000, 3.000, 4.000, … → Uₙ = 1.000n + 1.000. Pada minggu ke-12: U₁₂ = 13.000. Pola bilangan menjadi alat <em>perencanaan hidup</em>, bukan sekadar angka di papan tulis.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec">1.6 Pola Bilangan di Alam dan Teknologi</h2>
+    <p>Setelah memahami konsep, siswa perlu melihat bahwa pola bilangan bekerja di dunia nyata:</p>
+    <ul>
+      <li><strong>Alam:</strong> deret Fibonacci (1, 1, 2, 3, 5, 8, 13, 21, …) muncul pada spiral cangkang nautilus, susunan biji bunga matahari, dan tangkai daun — cara tumbuhan memaksimalkan ruang tumbuh.</li>
+      <li><strong>Teknologi:</strong> sistem biner (0 dan 1) adalah pola bilangan yang menjadi dasar seluruh komputer dan telepon pintar.</li>
+      <li><strong>Kalender &amp; Hisab:</strong> penentuan awal bulan Hijriah dan jadwal salat adalah penerapan pola peredaran bulan-matahari (QS. Yunus: 5).</li>
+      <li><strong>Seni &amp; Arsitektur:</strong> motif songket Minang dan pola batik menggunakan barisan geometris untuk mengulang ornamen secara harmonis.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ KESIMPULAN ============ -->
+<section style="background:#eef2ff">
+  <div class="container">
+    <h2 class="sec">Kesimpulan</h2>
+    <ol>
+      <li>Pola bilangan adalah susunan bilangan yang memiliki aturan tetap sehingga suku berikutnya dapat diprediksi.</li>
+      <li>Istilah dasar yang wajib dikuasai: suku (Uₙ), beda (b), barisan, dan deret (Sₙ).</li>
+      <li>Barisan bilangan berbeda dari deret: barisan adalah <em>urutan</em>-nya, deret adalah <em>jumlah</em>-nya.</li>
+      <li>Aturan pola ditemukan melalui empat langkah: amati → selisihkan → periksa konsistensi → uji rumus.</li>
+      <li>Pembelajaran paling kuat dimulai dari benda konkret (korek api, kursi, ubin) sebelum masuk simbol, sesuai tahapan Bruner.</li>
+      <li>Secara spiritual, keteraturan bilangan adalah tanda kebesaran Allah — belajar pola berarti belajar <em>tafakkur</em>.</li>
+    </ol>
+    <p>Materi ini menjadi fondasi Pertemuan 2 (Pola Ganjil–Genap) dan Pertemuan 3–4 (Persegi, Segitiga, Fibonacci).</p>
+
+    <h2 class="sec" style="margin-top:34px">📚 Daftar Pustaka</h2>
+    <ul style="font-size:.92rem">
+      <li>As'ari, A. R., dkk. (2021). <em>Matematika untuk SMP/MTs Kelas IX</em>. Jakarta: Pusat Kurikulum dan Perbukuan, Kemendikbudristek.</li>
+      <li>Bruner, J. S. (1966). <em>Toward a Theory of Instruction</em>. Cambridge: Harvard University Press.</li>
+      <li>Cholik Adiningsih &amp; Sugiyono. (2018). <em>Matematika SMP Kelas IX</em>. Jakarta: Erlangga.</li>
+      <li>Freudenthal, H. (1983). <em>Didactics of Mathematics as a Scientific Discipline</em>. Dordrecht: Reidel.</li>
+      <li>National Council of Teachers of Mathematics (NCTM). (2000). <em>Principles and Standards for School Mathematics</em>. Reston, VA: NCTM.</li>
+      <li>Van de Walle, J. A., Karp, K. S., &amp; Bay-Williams, J. M. (2013). <em>Elementary and Middle School Mathematics: Teaching Developmentally</em> (8th ed.). Boston: Pearson.</li>
+      <li>Wirodikromo, S. (2016). <em>Matematika untuk SMP Kelas IX</em>. Jakarta: Erlangga.</li>
+      <li>Rahmi, Radhiatur. (2026). <em>MATEMATIKA ANDA: Pola Bilangan &amp; Bangun Ruang Kelas 9</em>. Buat Lembaga Anda Press.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================================================================
+     UJI FORMATIF — TERKONEKSI FORMSUBMIT.CO
+     Email tujuan: radhiaturrahmi1@gmail.com
+     _template=table  → email masuk sebagai pesan BARU yang terformat
+                        rapi dalam bentuk tabel.
+     CATATAN: pada pengiriman PERTAMA, formSubmit mengirim email
+     aktivasi ke radhiaturrahmi1@gmail.com — klik link konfirmasi
+     sekali saja, setelah itu semua hasil ujian langsung masuk.
+=================================================================== -->
+<section id="ujian">
+  <div class="container">
+    <div class="exam">
+      <h2>📋 Uji Formatif 1: Pengertian dan Konsep Pola Bilangan</h2>
+      <p class="meta">📝 Bagian A: Pilihan Ganda (10 soal, skor 10/soal) &nbsp;•&nbsp; ✍️ Bagian B: Essay (5 soal, skor 20/soal)<br>
+      📚 Materi: konsep pola bilangan, barisan–deret, suku, beda, dan penemuan aturan pola</p>
+
+      <form id="examForm" action="https://formsubmit.co/radhiaturrahmi1@gmail.com" method="POST">
+        <!-- Konfigurasi formSubmit -->
+        <input type="hidden" name="_subject" value="Hasil Uji Formatif Pertemuan 1 — MATEMATIKA ANDA (Radhiatur Rahmi)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none">
+        <!-- Field skor & jawaban (diisi otomatis oleh skrip) -->
+        <input type="hidden" name="Skor_Pilihan_Ganda" id="hPG">
+        <input type="hidden" name="Skor_Essay" id="hEss">
+        <input type="hidden" name="Skor_Total" id="hTotal">
+        <input type="hidden" name="Nilai_Akhir" id="hNilai">
+        <input type="hidden" name="Predikat" id="hGrade">
+        <input type="hidden" name="Rincian_Jawaban" id="hJawab">
+
+        <!-- DATA PENGUJIAN (disesuaikan e-book: siswa kelas 9) -->
+        <fieldset>
+          <legend>📋 Data Peserta Ujian</legend>
+          <div class="grid2">
+            <div><label class="f">* Nama Lengkap</label><input type="text" name="Nama_Peserta" id="dNama" required placeholder="Nama lengkap siswa"></div>
+            <div><label class="f">NIS / NISN</label><input type="text" name="NIS" id="dNIS" placeholder="Nomor induk siswa"></div>
+            <div><label class="f">* Kelas</label>
+              <select name="Kelas" id="dKelas" required>
+                <option value="">— Pilih Kelas —</option>
+                <option>IX - 1</option><option>IX - 2</option><option>IX - 3</option><option>IX - 4</option>
+                <option>IX - 5</option><option>IX - 6</option><option>IX - 7</option><option>IX - 8</option><option>IX - 9</option>
+              </select></div>
+            <div><label class="f">* Sekolah</label><input type="text" name="Sekolah" id="dSekolah" required placeholder="Nama SMP/MTs"></div>
+            <div><label class="f">* Tanggal Ujian</label><input type="date" name="Tanggal_Ujian" id="dTanggal" required></div>
+            <div><label class="f">Asal Daerah / Kota</label><input type="text" name="Daerah" placeholder="Opsional"></div>
+          </div>
+        </fieldset>
+
+        <!-- BAGIAN A -->
+        <fieldset>
+          <legend>📋 Bagian A — Pilihan Ganda</legend>
+          <p style="font-size:.88rem;color:var(--muted)">⚠️ Jawab semua 10 soal. Skor 10 per soal.</p>
+          <div id="pgContainer"></div>
+        </fieldset>
+
+        <!-- BAGIAN B -->
+        <fieldset>
+          <legend>✍️ Bagian B — Essay</legend>
+          <p style="font-size:.88rem;color:var(--muted)">⚠️ Jawab semua 5 essay. Skor 20 per soal (skor otomatis = skor awal; penilaian akhir oleh guru).</p>
+          <div id="essayContainer"></div>
+        </fieldset>
+
+        <!-- HASIL -->
+        <div class="result" id="resultBox">
+          <div style="font-size:.95rem;opacity:.9">HASIL UJI FORMATIF ANDA</div>
+          <div class="big" id="skorTotal">0</div>
+          <div id="rincian">Bagian A (PG): 0/100 | Bagian B (Essay): 0/100 | Nilai Akhir: 0/100</div>
+          <div class="grade" id="predikat">—</div>
+        </div>
+
+        <!-- TOMBOL -->
+        <div class="btns">
+          <button type="button" class="btn btn-green" onclick="kirimJawaban()">✉️ KIRIM JAWABAN &amp; LIHAT HASIL</button>
+          <button type="button" class="btn btn-blue" onclick="unduhPDF()">📥 UNDUH PDF LENGKAP</button>
+          <button type="button" class="btn btn-amber" onclick="unduhSkor()">📊 UNDUH SKOR SAJA</button>
+          <button type="button" class="btn btn-gray" onclick="emailGuru()">✉️ KIRIM EMAIL PENULIS/GURU</button>
+          <button type="button" class="btn btn-red" onclick="mulaiUlang()">🔄 MULAI ULANG</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="topnav">
+      <a class="btn btn-light" style="background:#fff;border:2px solid var(--primary);color:var(--primary)" href="index.html#toc">← Daftar Isi</a>
+      <a class="btn btn-light" style="background:#fff;border:2px solid var(--primary);color:var(--primary)" href="#top">↑ Ke Atas</a>
+      <a class="btn btn-amber" href="2.html">Pertemuan 2: Pola Bilangan Ganjil dan Genap →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Radhiatur Rahmi — Buat Lembaga Anda | 📧 <a href="mailto:radhiaturrahmi1@gmail.com" style="color:#93c5fd">radhiaturrahmi1@gmail.com</a><br>
+  <em style="color:var(--accent)">"Pola adalah bahasa yang dipakai alam untuk bercerita — tugas kita hanya belajar mendengarkannya."</em>
+</footer>
+
+<script>
+/* ================= DATA SOAL ================= */
+const PG = [
+ {q:"Urutan bilangan yang disusun menurut aturan/keteraturan tertentu disebut…",o:["Deret bilangan","Pola (barisan) bilangan","Himpunan bilangan","Persamaan linear"],k:1},
+ {q:"Notasi untuk suku ke-n dari sebuah barisan bilangan adalah…",o:["Uₙ","Sₙ","bₙ","n!"],k:0},
+ {q:"Jumlah seluruh suku-suku dari sebuah barisan bilangan disebut…",o:["Barisan","Deret","Beda","Rasio"],k:1},
+ {q:"Suku berikutnya dari pola 2, 4, 6, 8, … adalah…",o:["9","12","10","11"],k:2},
+ {q:"Suku ke-4 dari pola bilangan persegi 1, 4, 9, … adalah…",o:["12","16","25","20"],k:1},
+ {q:"Selisih antara dua suku yang berurutan pada sebuah barisan disebut…",o:["Suku","Rasio","Beda","Jumlah"],k:2},
+ {q:"Pola bilangan 1, 1, 2, 3, 5, 8, … dikenal sebagai pola…",o:["Segitiga","Persegi","Ganjil","Fibonacci"],k:3},
+ {q:"Tiga suku pertama pola bilangan segitiga adalah…",o:["1, 3, 6","2, 4, 6","1, 4, 9","1, 2, 4"],k:0},
+ {q:"Rumus suku ke-n dari pola bilangan genap adalah…",o:["2n − 1","2n","n²","n(n+1)"],k:1},
+ {q:"Suku ke-10 dari pola 3, 6, 9, 12, … adalah…",o:["27","33","30","36"],k:2}
+];
+const ESSAY = [
+ {q:"Jelaskan perbedaan barisan bilangan dan deret bilangan! Berikan masing-masing satu contoh!",kw:["barisan","deret","jumlah","urutan"]},
+ {q:"Perhatikan pola korek api: 1 persegi = 4 batang, 2 persegi = 7 batang, 3 persegi = 10 batang. Tentukan aturan polanya dan banyaknya batang untuk 10 persegi!",kw:["3n","31","menambah 3","tambah 3"]},
+ {q:"Berikan masing-masing 2 contoh pola bilangan dan contoh urutan pencacah (bukan pola) dalam kehidupan sehari-hari, lalu jelaskan bedanya!",kw:["aturan","contoh","urutan","keteraturan"]},
+ {q:"Tentukan 3 suku berikutnya dari pola 1, 4, 9, 16, … dan jelaskan aturan pembentuknya!",kw:["25","36","49","kuadrat","persegi"]},
+ {q:"Jelaskan 3 manfaat mempelajari pola bilangan dalam kehidupan sehari-hari beserta contohnya!",kw:["prediksi","menghitung","kehidupan","merencanakan"]}
+];
+const LETTERS=["a","b","c","d"];
+
+/* ================= RENDER SOAL ================= */
+const pgC=document.getElementById("pgContainer");
+PG.forEach((s,i)=>{
+ pgC.insertAdjacentHTML("beforeend",`<div class="q"><div class="qt">${i+1}. ${s.q}</div>${s.o.map((o,j)=>`<label class="opt"><input type="radio" name="soal${i+1}" value="${j}" onchange="hitung()"> ${LETTERS[j]}. ${o}</label>`).join("")}</div>`);
+});
+const esC=document.getElementById("essayContainer");
+ESSAY.forEach((s,i)=>{
+ esC.insertAdjacentHTML("beforeend",`<div class="q"><div class="qt">${i+1}. ${s.q}</div><textarea name="essay${i+1}" id="essay${i+1}" placeholder="Tuliskan jawaban Anda di sini…" oninput="hitung()"></textarea></div>`);
+});
+
+/* ================= PENILAIAN ================= */
+let skorPG=0, skorEss=0, total=0, nilai=0, grade="—";
+function essayScore(txt,kw){
+  const t=txt.toLowerCase().trim();
+  if(t.length<15) return 0;
+  const m=kw.filter(k=>t.includes(k)).length;
+  return Math.min(20, 10 + m*3);
+}
+function hitung(){
+  skorPG=0;
+  PG.forEach((s,i)=>{
+    const sel=document.querySelector(`input[name="soal${i+1}"]:checked`);
+    if(sel && +sel.value===s.k) skorPG+=10;
+  });
+  skorEss=0;
+  ESSAY.forEach((s,i)=>{ skorEss+=essayScore(document.getElementById("essay"+(i+1)).value,s.kw); });
+  total=skorPG+skorEss;
+  nilai=Math.round(total/2);
+  grade = nilai>=85?"A (Sangat Baik)": nilai>=70?"B (Baik)": nilai>=55?"C (Cukup)":"D (Perlu Remedial)";
+  document.getElementById("skorTotal").textContent=nilai;
+  document.getElementById("rincian").textContent=`Bagian A (PG): ${skorPG}/100 | Bagian B (Essay): ${skorEss}/100 | Total: ${total}/200`;
+  document.getElementById("predikat").textContent=grade;
+}
+hitung();
+
+/* ================= VALIDASI & KIRIM (formSubmit) ================= */
+function ringkasanJawaban(){
+  let s="";
+  PG.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="soal${i+1}"]:checked`);
+    s+=`PG${i+1}: ${sel?LETTERS[+sel.value]+". "+q.o[+sel.value]:"(kosong)"} | Kunci: ${LETTERS[q.k]}. ${q.o[q.k]}\n`;
+  });
+  ESSAY.forEach((q,i)=>{ s+=`Essay${i+1}: ${document.getElementById("essay"+(i+1)).value||"(kosong)"}\n`; });
+  return s;
+}
+function validasi(){
+  const miss=[];
+  if(!document.getElementById("dNama").value.trim())miss.push("Nama Lengkap");
+  if(!document.getElementById("dKelas").value)miss.push("Kelas");
+  if(!document.getElementById("dSekolah").value.trim())miss.push("Sekolah");
+  if(!document.getElementById("dTanggal").value)miss.push("Tanggal Ujian");
+  let pgKosong=0, esKosong=0;
+  PG.forEach((q,i)=>{ if(!document.querySelector(`input[name="soal${i+1}"]:checked`))pgKosong++; });
+  ESSAY.forEach((q,i)=>{ if(!document.getElementById("essay"+(i+1)).value.trim())esKosong++; });
+  if(pgKosong)miss.push(`${pgKosong} soal PG belum dijawab`);
+  if(esKosong)miss.push(`${esKosong} essay belum diisi`);
+  return miss;
+}
+function kirimJawaban(){
+  const miss=validasi();
+  if(miss.length){ alert("⚠️ Mohon lengkapi terlebih dahulu:\n• "+miss.join("\n• ")); return; }
+  hitung();
+  document.getElementById("hPG").value=skorPG;
+  document.getElementById("hEss").value=skorEss;
+  document.getElementById("hTotal").value=total;
+  document.getElementById("hNilai").value=nilai;
+  document.getElementById("hGrade").value=grade;
+  document.getElementById("hJawab").value=ringkasanJawaban();
+  alert(`✅ Nilai Anda: ${nilai}/100 (${grade}).\n\nJawaban akan dikirim ke email penulis (radhiaturrahmi1@gmail.com) sebagai pesan email baru yang terformat tabel.`);
+  document.getElementById("examForm").submit();
+}
+
+/* ================= UNDUH PDF ================= */
+function unduhPDF(){
+  if(validasi().length){ if(!confirm("Beberapa data/jawaban belum lengkap. Lanjut cetak PDF?")) return; }
+  window.print();
+}
+
+/* ================= UNDUH SKOR (TXT) ================= */
+function unduhSkor(){
+  hitung();
+  const n=document.getElementById("dNama").value||"(tanpa nama)";
+  const txt=`HASIL UJI FORMATIF — PERTEMUAN 1\nMATEMATIKA ANDA — Radhiatur Rahmi\n====================================\nNama    : ${n}\nKelas   : ${document.getElementById("dKelas").value||"-"}\nSekolah : ${document.getElementById("dSekolah").value||"-"}\nTanggal : ${document.getElementById("dTanggal").value||"-"}\n\nBagian A (PG)     : ${skorPG}/100\nBagian B (Essay)  : ${skorEss}/100\nSkor Total        : ${total}/200\nNILAI AKHIR       : ${nilai}/100\nPREDIKAT          : ${grade}`;
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));
+  a.download="Skor_Uji_Formatif_Pertemuan1.txt";
+  a.click();
+}
+
+/* ================= KIRIM EMAIL GURU/PENULIS ================= */
+function emailGuru(){
+  hitung();
+  const n=document.getElementById("dNama").value||"(tanpa nama)";
+  const body=encodeURIComponent(`Nama: ${n}\nKelas: ${document.getElementById("dKelas").value}\nSekolah: ${document.getElementById("dSekolah").value}\nTanggal: ${document.getElementById("dTanggal").value}\n\nSkor PG: ${skorPG}/100\nSkor Essay: ${skorEss}/100\nNilai Akhir: ${nilai}/100 (${grade})`);
+  location.href=`mailto:radhiaturrahmi1@gmail.com?subject=${encodeURIComponent("Laporan Nilai Uji Formatif Pertemuan 1 — "+n)}&body=${body}`;
+}
+
+/* ================= MULAI ULANG ================= */
+function mulaiUlang(){
+  if(!confirm("Yakin ingin mengosongkan semua jawaban?")) return;
+  document.getElementById("examForm").reset();
+  hitung();
+  document.getElementById("ujian").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
